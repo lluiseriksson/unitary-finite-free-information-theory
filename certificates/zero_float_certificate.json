@@ -1,0 +1,59 @@
+{
+  "script": "verify_zero_float.py",
+  "sha256": "7abf48ed7263e896abea494d0978c27587a61d85874ef9b10d26c469a0a7d765",
+  "ast_pure_zero_float": true,
+  "ast_violations": [],
+  "passed": 12,
+  "total": 12,
+  "ALL_VERIFIED": true,
+  "checks": {
+    "C01_unitary_euler_operator_intertwining": {
+      "pass": true,
+      "cases": 4
+    },
+    "C02_calogero_sutherland_trigonometric_floor": {
+      "pass": true,
+      "cases": 5
+    },
+    "C03_nonlinear_bakry_emery_exact_pythagorean": {
+      "pass": true,
+      "cases": 5
+    },
+    "C04_exact_n2_unitary_stam_epi_gram_invL": {
+      "pass": true,
+      "cases": 20
+    },
+    "C05_all_n_rothaus_quartic_factorization": {
+      "pass": true,
+      "cases": 26
+    },
+    "C06_n3_rational_lsi_symmetry_breaking_witness": {
+      "pass": true,
+      "cases": 1
+    },
+    "C07_n4_exact_quartic_instability": {
+      "pass": true,
+      "cases": 1
+    },
+    "C08_circular_L2_L4_exact_traces": {
+      "pass": true,
+      "cases": 14
+    },
+    "C09_exact_matrix_12L4_equals_2L2_L2plusI": {
+      "pass": true,
+      "cases": 2
+    },
+    "C10_trigonometric_cot_cyclic_identity": {
+      "pass": true,
+      "cases": 4
+    },
+    "C11_bernoulli_lsi_isoperimetric_coefficients": {
+      "pass": true,
+      "cases": 23
+    },
+    "C12_unitary_heat_kernel_semigroup_exact": {
+      "pass": true,
+      "cases": 28
+    }
+  }
+}

@@ -1,0 +1,1168 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Diag}{Diag}
+\DeclareMathOperator{\He}{He}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\PNT}{\mathcal{P}_n(\T)}
+\newcommand{\boxtimesT}{\boxtimes_n^{\T}}
+\newcommand{\vT}{v^{\T}}
+\newcommand{\PhiT}{\Phi_n^{\T}}
+\newcommand{\chiT}{\chi_n^{\T}}
+\newcommand{\DT}{D_n^{\T}}
+\newcommand{\ET}{\mathcal{E}_n^{\T}}
+\newcommand{\LT}{L^{\T}}
+\newcommand{\KT}{K^{\T}}
+
+\title{\textbf{Unitary Finite Free Information Theory on the Circle:\\
+Universal Score Transport, Exact Logarithmic Log-Sobolev \&\\
+Isoperimetric Inequalities, Sharp Haar Symmetry Breaking at $n = 3$,\\
+and the Circular Calogero--Sutherland Hierarchy}}
+
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the foundations of finite free information theory on the unit circle $\T = \{z \in \C : |z|=1\}$, governed by Szeg\H{o}'s circular multiplicative convolution $\boxtimesT$ on the space $\PNT$ of monic degree-$n$ polynomials with $n$ simple roots on $\T$. Five main theorems form a self-contained analytic, spectral, and variational theory:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Universal Unitary Score Transport \& Blaschke Positivity (Theorem~\ref{thm:transport}).} For all $P,Q\in\PNT$, the unitary score vector $\vT_j(P)=\frac{1}{2}\sum_{k\neq j}\cot\frac{\alpha_j-\alpha_k}{2}$ satisfies $\vT(P\boxtimesT Q)=\KT_P \vT(P)=\KT_Q \vT(Q)$, where $\KT_P$ is the root-angle Jacobian. Using a finite Blaschke-product representation, we give an elementary proof that $P\boxtimesT Q\in\PNT$ has simple roots and that $\KT_P$ is strictly positive and doubly stochastic, with explicit quantitative Poisson-kernel bounds in terms of the Gauss--Lucas critical radius $r_Q < 1$. This yields universal $\ell^p$-monotonicity of unitary scores for all $p\in[1,\infty]$ and the exact circular Calogero--Sutherland floor $\Tr(\LT(P))=\PhiT(P)+\frac{n(n^2-1)}{12}$.
+  \item \textbf{Unitary Heat Semigroup, Nonlinear Bakry--\'Emery, Unitary Costa Concavity, \& Logarithmic Unitary LSI (Theorem~\ref{thm:heat-lsi} \& Corollary~\ref{cor:free-lsi}).} Giving a self-contained M\"obius-dual and imaginary-Hermite backward-heat proof that the circular heat kernel $U_n^{(t)}(z)=\sum_{k=0}^n (-1)^k\binom{n}{k}e^{-\frac{t}{2}k(n-k)}z^{n-k}$ belongs to $\PNT$ for every $t>0$ (complementing Kabluchko's Lee--Yang analysis), we derive the unitary de Bruijn identities $\frac{d}{dt}\chiT(P_t)=\PhiT(P_t)$ and $\frac{d}{dt}\PhiT(P_t)=-2\langle \vT,\LT \vT\rangle$. A two-line Pythagorean splitting yields the nonlinear Bakry--\'Emery inequality $\langle \vT,\LT \vT\rangle \ge \frac{n}{4}\PhiT + \frac{2}{n(n-1)}(\PhiT)^2$, universal Unitary Costa concavity $\frac{d^2}{dt^2}\ET(P_t)\le 0$, and---via closed-form Bernoulli integration---the universal compact isoperimetric and logarithmic log-Sobolev inequality
+  \[
+    \frac{1}{\ET(P)} = \exp\!\left(\frac{4}{n(n-1)}\DT(P\|\mathrm{Haar})\right) \le 1 + \frac{8}{n^2(n-1)}\PhiT(P),
+  \]
+  exact for all $P\in\mathcal{P}_2(\T)$ and strictly sharpening the linear Bakry--\'Emery LSI $\DT\le \frac{2}{n}\PhiT$. Via an exact singularity-canceling quantile limit, we prove rigorously the logarithmic free unitary LSI $-\Sigma(\mu)\le\frac{1}{2}\log(1+2\Phi_{\mathrm{H}}(\mu))\le\Phi_{\mathrm{H}}(\mu)$ for all smooth positive densities on $S^1$.
+  \item \textbf{Circular Calogero--Sutherland Hierarchy at Haar (Theorem~\ref{thm:cs}).} At Haar roots $\omega_j=e^{2\pi i j/n}$, $\LT(\omega)$ is diagonalized by the discrete Fourier transform with eigenvalues $\lambda_m=\frac{m(n-m)}{2}$, satisfies the exact fourth-order matrix identity $12 L_4^{\T}(\omega)=2\LT(\omega)(\LT(\omega)+I_n)$ with $\Tr(12 L_4^{\T}(\omega))=\frac{n(n^2-1)(n^2+11)}{60}$, and generates the linearized heat coupling $\KT_n(\mathrm{Haar},t)=\exp(-t\LT(\omega))$.
+  \item \textbf{Sharp Finite-$n$ \& Continuum Unitary LSI Symmetry Breaking at $n^*=3$ (Theorem~\ref{thm:symmetry-breaking} \& Corollary~\ref{cor:cont-symmetry-breaking}).} Defining $c_n^{\T}:=\inf_{P\in\PNT\setminus\mathrm{Haar}}\frac{\PhiT(P)}{(n-1)\DT(P\|\mathrm{Haar})}$, we prove an exact phase transition at $n^*=3$: global Haar rigidity holds at $n=2$ ($c_2^{\T}=1$), whereas $\frac{n}{2(n-1)}\le c_n^{\T}<1$ for every $n\ge 3$. We exhibit an explicit rational witness at $n=3$ ($c_3^{\T}\le 1/\log(729/256)<0.9556$, with symmetric-arc minimum $c_3^*=0.940046944829\dots$), prove quartic instability $\widetilde{Q}_4^*(4)=-\frac{63}{8}$ at $n=4$, and give a denominator-free proof for all $n\ge 5$ of the exact rational Rothaus quartic law $Q_4^*(n)=-\frac{n(n-1)^2(n+1)}{64(n-3)}<0$. Passing directly to the continuous circle $S^1$ via the smooth diffeomorphism $T_\varepsilon(\theta)=\theta+\varepsilon\sin\theta+\frac{3}{4}\varepsilon^2\sin(2\theta)$, we prove $\Phi_{\mathrm{H}}(\mu_\varepsilon)-2(-\Sigma(\mu_\varepsilon))=-\frac{1}{16}\varepsilon^4+O(\varepsilon^6)<0$, rigorously establishing that the sharp continuum free unitary LSI constant satisfies $\frac{1}{2}\le c_\infty^{\T}<1$ (Haar fails to saturate the free unitary LSI on $S^1$).
+  \item \textbf{Strict Unitary Entropy Monotonicity \& Exact $n=2$ Identities (Theorem~\ref{thm:entropy-n2}).} For all $n\ge 2$ and all $P,Q\in\PNT$, $\chiT(P\boxtimesT Q)\ge\max(\chiT(P),\chiT(Q))$, with strict inequality $\chiT(P\boxtimesT Q)>\chiT(P)$ whenever $P$ is non-Haar. At $n=2$, exact unitary Stam, compact unitary entropy power, Gram contraction, and tri-geometry inverse-Laplacian identities hold, motivating two all-$n$ conjectures (Conjectures~\ref{conj:gram-stam-epi} and~\ref{conj:tri-geometry}) whose conditional consequences we prove.
+\end{enumerate}
+All core algebraic identities are independently verified across three layers: an AST-pure zero-float exact-$\Q$ suite (12/12 checks, 133 cases), a constructive \texttt{Init}-only Lean~4.36.0 formalization (138 audited theorems, zero forbidden axioms), and a 10/10 adversarial numerical and 50-digit \texttt{mpmath} test suite.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+%======================================================================
+
+Finite free probability, initiated by Marcus, Spielman, and Srivastava~\cite{MSS2022} as a finite-degree algebraic counterpart of Voiculescu's free probability, studies root-preserving binary polynomial convolutions modeled on expected characteristic polynomials of randomly conjugated matrices. On the real line $\R$ (additive convolution $\boxplus_n$, Hermite heat flow) and on the positive half-line $\R_+$ (multiplicative convolution $\boxtimes_n$, Laguerre heat flow), a rich finite free information theory has emerged, encompassing finite free Fisher information, finite free entropy, Stam and entropy power inequalities, log-Sobolev inequalities, and score-transport theory~\cite{Marcus2021,AP2018,Eriksson2026}, mirroring Voiculescu's free information theory~\cite{Voiculescu1998}.
+
+By contrast, the \emph{compact unitary sector}---polynomials with all roots on the unit circle $\T = \{z \in \C : |z|=1\}$, equipped with Szeg\H{o}'s circular multiplicative convolution $\boxtimesT$---has remained without an information-theoretic framework. On $\T$, there is no additive translation group, no dilation invariance, and no Gaussian/Hermite equilibrium; instead, the natural equilibrium is the \emph{Haar polynomial} $H_n^{(\phi)}(z) = z^n - e^{i\phi}$, the heat flow is governed by the compact Euler operator $\Theta^2 - n\Theta$ ($\Theta = z\frac{d}{dz}$), and the interaction kernel is the trigonometric Calogero--Sutherland pair potential $\frac{1}{4}\csc^2\frac{\alpha_j-\alpha_k}{2}$ rather than the rational $1/(\lambda_j-\lambda_k)^2$.
+
+This compact geometry produces genuinely new phenomena that have no counterpart on $\R$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Finite Blaschke-product positivity:} The root-angle Jacobian $\KT_P$ admits an exact closed-form reciprocal Poisson-kernel formula in terms of a degree-$n$ finite Blaschke product, yielding both root simplicity of $P\boxtimesT Q$ and quantitative entrywise positivity bounds without multiplicity-bound machinery.
+  \item \textbf{Logarithmic log-Sobolev and compact isoperimetric inequalities:} The trigonometric identity $\csc^2 u = 1 + \cot^2 u$ supplies a \emph{strictly positive curvature floor} $+\frac{n}{4}\PhiT$ alongside the quadratic term $+\frac{2}{n(n-1)}(\PhiT)^2$ in the Bakry--\'Emery dissipation inequality. Exact Bernoulli integration turns this into a universal \emph{logarithmic} log-Sobolev inequality that strictly outperforms the linear Bakry--\'Emery bound at every degree $n\ge 2$ and survives in the $n\to\infty$ free unitary limit.
+  \item \textbf{Sharp Haar symmetry breaking at $n^*=3$:} Unlike the real Gaussian/Hermite sector (where the Gaussian/Hermite equilibrium saturates the sharp LSI constant at every finite $n$), on the circle $\T$ the Haar equilibrium is the global LSI extremizer \emph{only} at $n=2$ ($c_2^{\T}=1$). For every $n\ge 3$, Haar is strictly unstable under a Rothaus-type quartic (cubic at $n=3$) mode coupling, driving the sharp unitary LSI constant $c_n^{\T}$ strictly below $1$ and down toward $\approx 0.910$ along the finite free unitary Brownian motion $U_n^{(\tau/n)}$ (cf.~Biane~\cite{Biane1997}, Hiai--Petz--Ueda~\cite{HPU2004}, and Ledoux--Popescu~\cite{LP2009}).
+\end{itemize}
+
+\subsection{Setup and Notation}
+
+Let $\PNT$ denote the set of monic degree-$n$ polynomials ($n \ge 2$)
+\[
+  P(z) = \prod_{j=1}^n (z - z_j) = \sum_{k=0}^n p_k z^{n-k}, \qquad p_0 = 1, \quad z_j = e^{i\alpha_j} \in \T,
+\]
+having $n$ \emph{distinct} (simple) roots on $\T$. Throughout, root angles $\alpha = (\alpha_1,\dots,\alpha_n) \in \R^n$ are considered modulo $2\pi$ and up to permutation; all functionals below are invariant under permutations and rigid rotations $\alpha_j \mapsto \alpha_j + \phi$.
+
+\begin{definition}[Szeg\H{o} Circular Multiplicative Convolution]
+\label{def:conv}
+For $P(z)=\sum_{k=0}^n p_k z^{n-k}$ and $Q(z)=\sum_{k=0}^n q_k z^{n-k}$, their degree-$n$ circular multiplicative convolution is
+\begin{equation}\label{eq:conv}
+  (P \boxtimesT Q)(z) := \sum_{k=0}^n \frac{(-1)^k}{\binom{n}{k}} p_k q_k z^{n-k}.
+\end{equation}
+\end{definition}
+
+Note that $I_n(z) := (z-1)^n = \sum_{k=0}^n (-1)^k\binom{n}{k}z^{n-k}$ is the convolution identity ($P\boxtimesT I_n = P$), and every Haar polynomial $H_n^{(\phi)}(z) := z^n - e^{i\phi}$ is an absorbing element: $P \boxtimesT H_n^{(\phi)} = z^n - e^{i(\phi + \sum_{j=1}^n \alpha_j)}$, because $p_n = (-1)^n \prod_{j=1}^n z_j$. Moreover, if $A,B\in U(n)$ are fixed unitary matrices with characteristic polynomials $P,Q$ and $U\sim \mathrm{Haar}(U(n))$, then $\mathbb{E}_U[\det(z I_n - A U B U^*)] = (P \boxtimesT Q)(z)$~\cite{MSS2022}.
+
+\begin{definition}[Unitary Score, Fisher Information, Entropy, Entropy Power, and Calogero--Sutherland Laplacian]
+\label{def:info}
+For $P(z) = \prod_{j=1}^n (z - e^{i\alpha_j}) \in \PNT$, define:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item the \emph{unitary score vector} $\vT(P) \in \R^n$ by
+  \begin{equation}\label{eq:score}
+    \vT_j(P) := \frac{1}{2}\sum_{k \neq j} \cot\!\left(\frac{\alpha_j - \alpha_k}{2}\right), \qquad j = 1,\dots,n
+  \end{equation}
+  (note $\sum_{j=1}^n \vT_j(P) = 0$ by antisymmetry of $\cot$);
+  \item the \emph{unitary finite free Fisher information} $\PhiT(P) := \|\vT(P)\|_2^2 = \sum_{j=1}^n \bigl(\vT_j(P)\bigr)^2 \ge 0$;
+  \item the \emph{unitary finite free entropy} and \emph{relative entropy to Haar},
+  \begin{equation}\label{eq:entropy}
+    \chiT(P) := \sum_{1\le j < k \le n} \log\left|2\sin\frac{\alpha_j-\alpha_k}{2}\right| = \frac{1}{2}\log|\Disc(P)|,
+    \qquad
+    \DT(P\|\mathrm{Haar}) := \frac{n}{2}\log n - \chiT(P);
+  \end{equation}
+  \item the \emph{normalized unitary entropy power},
+  \begin{equation}\label{eq:ep}
+    \ET(P) := \exp\!\left(-\frac{4}{n(n-1)}\DT(P\|\mathrm{Haar})\right) = \left(\frac{|\Disc(P)|}{n^n}\right)^{\!\frac{2}{n(n-1)}} \in (0,1];
+  \end{equation}
+  \item the \emph{circular Calogero--Sutherland Laplacian} $\LT(P) \in \R^{n\times n}$ and its fourth-order companion $L_4^{\T}(P)\in\R^{n\times n}$,
+  \begin{align}
+    \LT(P)_{jk} &:= -\frac{1}{4\sin^2\!\bigl(\frac{\alpha_j-\alpha_k}{2}\bigr)} \;\; (j\neq k), &
+    \LT(P)_{jj} &:= \sum_{k\neq j} \frac{1}{4\sin^2\!\bigl(\frac{\alpha_j-\alpha_k}{2}\bigr)}, \label{eq:L2}\\
+    L_4^{\T}(P)_{jk} &:= -\frac{1}{16\sin^4\!\bigl(\frac{\alpha_j-\alpha_k}{2}\bigr)} \;\; (j\neq k), &
+    L_4^{\T}(P)_{jj} &:= \sum_{k\neq j} \frac{1}{16\sin^4\!\bigl(\frac{\alpha_j-\alpha_k}{2}\bigr)}. \label{eq:L4}
+  \end{align}
+\end{enumerate}
+\end{definition}
+
+By Hadamard's determinant inequality applied to the $n\times n$ Vandermonde matrix $V_{jk} = z_j^{k-1}$ (whose rows all have Euclidean norm $\sqrt{n}$), $|\Disc(P)| = |\det V|^2 \le n^n$ with equality if and only if the rows of $V$ are mutually orthogonal, i.e., $P$ is a Haar polynomial $H_n^{(\phi)}$. Hence $\DT(P\|\mathrm{Haar}) \ge 0$ and $\ET(P) \in (0,1]$, with equality $\DT(P\|\mathrm{Haar}) = 0 \iff \ET(P) = 1 \iff P \text{ is Haar}$. Also note that $\nabla_\alpha \chiT(P) = \vT(P)$ and $-\nabla_\alpha \vT(P) = \nabla_\alpha^2 \DT(P\|\mathrm{Haar}) = \LT(P) \succeq 0$.
+
+\subsection{Statements of Main Theorems and Conjectures}
+
+\begin{theorem}[Universal Unitary Score Transport, Blaschke Positivity, $\ell^p$-Monotonicity, \& Calogero--Sutherland Floor]
+\label{thm:transport}
+Let $n \ge 2$ and $P,Q \in \PNT$ with roots $z_j = e^{i\alpha_j}$ and $u_j = e^{i\beta_j}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \textbf{Simplicity and Blaschke-product positivity.} $R := P \boxtimesT Q$ belongs to $\PNT$ (all $n$ roots $w_\ell = e^{i\gamma_\ell}$ lie on $\T$ and are simple). Moreover, for each $i\in\{1,\dots,n\}$, the monic degree-$(n-1)$ polynomial $A_i := (P/(z-z_i)) \boxtimes_{n-1}^{\T} (\frac{1}{n}Q')$ has all $n-1$ roots $\zeta_1^{(i)},\dots,\zeta_{n-1}^{(i)}$ inside the closed disk $\{|z|\le r_Q\}\subset\D$, where $r_Q := \max\{|\mu| : Q'(\mu)=0\} < 1$ is the Gauss--Lucas critical radius of $Q$, and the root-angle Jacobian $(\KT_P)_{\ell i} := \frac{\partial \gamma_\ell}{\partial \alpha_i}$ satisfies the exact finite Blaschke-product identity
+  \begin{equation}\label{eq:blaschke-K}
+  \begin{aligned}
+    (\KT_P)_{\ell i} &= \frac{z_i}{w_\ell}\frac{T_Q^{\boxtimes}\!\bigl(P/(z-z_i)\bigr)(w_\ell)}{R'(w_\ell)}
+    = \left(1 + \sum_{r=1}^{n-1}\frac{1 - |\zeta_r^{(i)}|^2}{|w_\ell - \zeta_r^{(i)}|^2}\right)^{\!-1} \\
+    &\in \left[\frac{1 - r_Q}{n + (n-2)r_Q},\;\frac{1 + r_Q}{n - (n-2)r_Q}\right] \subset (0,1).
+  \end{aligned}
+  \end{equation}
+  In particular, $\KT_P$ (and symmetrically $\KT_Q$) is strictly positive and doubly stochastic.
+  \item \textbf{Universal score transport.} The unitary score vectors satisfy the exact intertwining identity
+  \begin{equation}\label{eq:score-transport}
+    \vT(P \boxtimesT Q) = \KT_P \vT(P) = \KT_Q \vT(Q).
+  \end{equation}
+  \item \textbf{Universal $\ell^p$-monotonicity.} For every $p \in [1,\infty]$,
+  \begin{equation}\label{eq:lp-mono}
+    \|\vT(P \boxtimesT Q)\|_p \le \min\bigl(\|\vT(P)\|_p,\;\|\vT(Q)\|_p\bigr),
+  \end{equation}
+  with strict inequality for $p\in(1,\infty)$ whenever both $P$ and $Q$ are non-Haar.
+  \item \textbf{Circular Calogero--Sutherland trigonometric floor.} For every $P \in \PNT$,
+  \begin{equation}\label{eq:cs-floor}
+    \Tr\bigl(\LT(P)\bigr) = \frac{1}{2}\sum_{1\le j < k \le n}\frac{1}{\sin^2\!\bigl(\frac{\alpha_j-\alpha_k}{2}\bigr)}
+    = \PhiT(P) + \frac{n(n^2-1)}{12} \ge \frac{n(n^2-1)}{12},
+  \end{equation}
+  with equality if and only if $P$ is a Haar polynomial.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite Free Unitary Heat Semigroup, Unitary de Bruijn, Nonlinear Bakry--\'Emery, Unitary Costa Concavity, \& Logarithmic Unitary LSI]
+\label{thm:heat-lsi}
+For $n \ge 2$ and $t > 0$, define the circular heat kernel
+\begin{equation}\label{eq:heat-kernel}
+  U_n^{(t)}(z) := \sum_{k=0}^n (-1)^k\binom{n}{k} e^{-\frac{t}{2}k(n-k)} z^{n-k}.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \textbf{Semigroup and root simplicity.} $U_n^{(t)} \in \PNT$ for every $t > 0$ (providing a self-contained proof of simplicity complementing~\cite{Kabluchko2022}), $U_n^{(s)} \boxtimesT U_n^{(t)} = U_n^{(s+t)}$ for all $s,t>0$, and for every $P \in \PNT$ the flow $P_t := P \boxtimesT U_n^{(t)}$ remains in $\PNT$ for all $t \ge 0$ and converges exponentially to the Haar polynomial $z^n + p_n$ (equivalently $z^n + (-1)^n\prod_{j=1}^n z_j$) as $t \to \infty$.
+  \item \textbf{Unitary gradient flow and de Bruijn identities.} Writing $P_t(z) = \prod_{j=1}^n(z - e^{i\alpha_j(t)})$, the root angles satisfy the circular Dyson gradient flow $\dot{\alpha}_j(t) = \vT_j(P_t)$, and
+  \begin{equation}\label{eq:debruijn}
+  \begin{aligned}
+    \frac{d}{dt}\chiT(P_t) &= \PhiT(P_t), \qquad
+    \frac{d}{dt}\DT(P_t\|\mathrm{Haar}) = -\PhiT(P_t), \\
+    \frac{d}{dt}\PhiT(P_t) &= -2\bigl\langle \vT(P_t),\,\LT(P_t)\vT(P_t)\bigr\rangle.
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Nonlinear Bakry--\'Emery inequalities.} For every $P \in \PNT$,
+  \begin{equation}\label{eq:nbe}
+    \bigl\langle \vT(P),\,\LT(P)\vT(P)\bigr\rangle \ge \frac{n}{4}\PhiT(P) + \frac{2}{n(n-1)}\bigl(\PhiT(P)\bigr)^2,
+  \end{equation}
+  with equality for all $P \in \mathcal{P}_2(\T)$, and moreover the moment-sharpened quadratic bound
+  \begin{equation}\label{eq:nbe-moment}
+    \bigl(\PhiT(P)\bigr)^2 \le \frac{n(n-2) + n^2|m_1(P)|^2}{4}\bigl\langle \vT(P),\,\LT(P)\vT(P)\bigr\rangle,
+    \qquad m_1(P) := \frac{1}{n}\sum_{j=1}^n e^{i\alpha_j}
+  \end{equation}
+  (equivalently $\langle \vT(P),\LT(P)\vT(P)\rangle \ge \frac{4(\PhiT(P))^2}{n(n-2)+n^2|m_1(P)|^2}$ whenever $n \ge 3$ or $P\in\mathcal{P}_2(\T)\setminus\mathrm{Haar}$).
+  \item \textbf{Universal Unitary Costa concavity.} For every $P \in \PNT$ and all $t \ge 0$,
+  \begin{equation}\label{eq:costa}
+  \begin{aligned}
+    \frac{d^2}{dt^2}\ET(P_t)
+    &= \frac{4}{n(n-1)}\ET(P_t)\left(\frac{4}{n(n-1)}\bigl(\PhiT(P_t)\bigr)^2 - 2\bigl\langle \vT(P_t),\,\LT(P_t)\vT(P_t)\bigr\rangle\right) \\
+    &\le -\frac{2}{n-1}\ET(P_t)\PhiT(P_t) \le 0.
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Universal Compact Isoperimetric and Logarithmic Unitary LSI.} For every $n \ge 2$ and every $P \in \PNT$,
+  \begin{equation}\label{eq:log-lsi}
+    \frac{1}{\ET(P)} = \exp\!\left(\frac{4}{n(n-1)}\DT(P\|\mathrm{Haar})\right) \le 1 + \frac{8}{n^2(n-1)}\PhiT(P),
+  \end{equation}
+  equivalently
+  \begin{equation}\label{eq:log-lsi-explicit}
+    \DT(P\|\mathrm{Haar}) \le \frac{n(n-1)}{4}\log\!\left(1 + \frac{8}{n^2(n-1)}\PhiT(P)\right) \le \frac{2}{n}\PhiT(P).
+  \end{equation}
+  Equality holds in~\eqref{eq:log-lsi} identically for every $P \in \mathcal{P}_2(\T)$, and $\PhiT(P) = 0 \iff P$ is Haar.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Logarithmic Free Unitary Log-Sobolev Inequality on $S^1$]
+\label{cor:free-lsi}
+Let $\mu$ be a probability measure on $\T$ with smooth strictly positive density $\rho \in C^2(\T)$, free unitary entropy $\Sigma(\mu) := \iint_{\T^2}\log|z-w|\,d\mu(z)\,d\mu(w) \le 0$, and free unitary Fisher information
+\[
+  \Phi_{\mathrm{H}}(\mu) := \int_0^{2\pi} \bigl((H_{\T}\mu)(\theta)\bigr)^2\,d\mu(\theta),
+  \qquad
+  (H_{\T}\mu)(\theta) := \mathrm{p.v.}\int_0^{2\pi}\cot\frac{\theta-\varphi}{2}\,d\mu(\varphi).
+\]
+Then the exact singularity-canceling quantile limit of~\eqref{eq:log-lsi-explicit} yields
+\begin{equation}\label{eq:free-log-lsi}
+  -\Sigma(\mu) \le \frac{1}{2}\log\!\bigl(1 + 2\,\Phi_{\mathrm{H}}(\mu)\bigr) \le \Phi_{\mathrm{H}}(\mu).
+\end{equation}
+In particular, \eqref{eq:free-log-lsi} strictly sharpens the linear bound $-\Sigma(\mu)\le\Phi_{\mathrm{H}}(\mu)$ and grows only logarithmically as $\Phi_{\mathrm{H}}(\mu)\to\infty$, beating every linear free unitary LSI $-\Sigma(\mu)\le C\,\Phi_{\mathrm{H}}(\mu)$~\cite{HPU2004,LP2009} in the high-concentration regime.
+\end{corollary}
+
+\begin{theorem}[Circular Calogero--Sutherland Spectral Theory, Fourth-Order Identity, \& DFT Semigroup at Haar]
+\label{thm:cs}
+Let $n \ge 2$ and let $\omega = (1, e^{2\pi i/n}, \dots, e^{2\pi i(n-1)/n})$ be the Haar roots of $z^n - 1$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \textbf{Exact DFT spectrum.} $\LT(\omega)$ is a real symmetric circulant matrix diagonalized by the discrete Fourier basis $e_m = (\omega_j^m)_{j=0}^{n-1}$ ($m=0,1,\dots,n-1$), with eigenvalues $\lambda_m = \frac{m(n-m)}{2}$, spectral gap $\lambda_1 = \lambda_{n-1} = \frac{n-1}{2}$, and trace $\Tr(\LT(\omega)) = \frac{n(n^2-1)}{12}$.
+  \item \textbf{Exact fourth-order Calogero--Sutherland identity.} The matrices $\LT(\omega)$ and $L_4^{\T}(\omega)$ satisfy
+  \begin{equation}\label{eq:12L4}
+    12\, L_4^{\T}(\omega) = 2\,\LT(\omega)\bigl(\LT(\omega) + I_n\bigr),
+    \qquad
+    \Tr\bigl(12\, L_4^{\T}(\omega)\bigr) = \frac{n(n^2-1)(n^2+11)}{60}.
+  \end{equation}
+  \item \textbf{Linearized heat-kernel coupling at Haar.} For every $t > 0$, the Jacobian of $P \mapsto P\boxtimesT U_n^{(t)}$ evaluated at Haar equals the circulant heat semigroup
+  \begin{equation}\label{eq:haar-semigroup}
+    \KT_n(\mathrm{Haar}, t) = \exp\!\bigl(-t\,\LT(\omega)\bigr),
+  \end{equation}
+  with DFT eigenvalues $e^{-\frac{t}{2}m(n-m)}$ ($m=0,\dots,n-1$).
+\end{enumerate}
+\end{theorem}
+
+By Theorem~\ref{thm:cs}(i), a small perturbation $\alpha_j = \frac{2\pi j}{n} + \varepsilon u_j$ in the first eigenspace ($\lambda_1 = \frac{n-1}{2}$) satisfies $\DT(\alpha\|\mathrm{Haar}) = \frac{1}{2}\lambda_1\|u\|^2 \varepsilon^2 + O(\varepsilon^3)$ and $\PhiT(\alpha) = \lambda_1^2\|u\|^2\varepsilon^2 + O(\varepsilon^3)$, so the local spectral-gap ratio at Haar is $\PhiT / ((n-1)\DT) \to 1$. Define the sharp finite-$n$ unitary LSI constant
+\begin{equation}\label{eq:cn-def}
+  c_n^{\T} := \inf_{P \in \PNT \setminus \mathrm{Haar}} \frac{\PhiT(P)}{(n-1)\,\DT(P\|\mathrm{Haar})}.
+\end{equation}
+
+\begin{theorem}[Sharp Finite-$n$ Unitary LSI Symmetry Breaking at $n^* = 3$ \& Exact Rational Rothaus Quartic Law]
+\label{thm:symmetry-breaking}
+The sharp unitary LSI constant $c_n^{\T}$ satisfies $\frac{n}{2(n-1)} \le c_n^{\T} \le 1$ for all $n \ge 2$ and undergoes a sharp phase transition at $n^* = 3$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \textbf{Global Haar rigidity at $n = 2$.} $c_2^{\T} = 1$, approached uniquely in the Haar limit (and never attained on $\mathcal{P}_2(\T)\setminus\mathrm{Haar}$).
+  \item \textbf{Cubic symmetry breaking and rational witness at $n = 3$.} Along $\alpha_j(\varepsilon) = \frac{2\pi j}{3} + \varepsilon \sin\frac{2\pi j}{3}$,
+  \[
+    \Phi_3^{\T}(\alpha(\varepsilon)) - 2\,D_3^{\T}(\alpha(\varepsilon)\|\mathrm{Haar}) = \frac{1}{2}\varepsilon^3 + O(\varepsilon^4),
+  \]
+  which is strictly negative for $\varepsilon < 0$. Moreover, the explicit rational polynomial $P_3(z) = z^3 - z^2 + z - 1$ (roots $e^{-i\pi/2}, 1, e^{i\pi/2}$) yields $\Phi_3^{\T}(P_3) = \frac{1}{2}$ and $D_3^{\T}(P_3\|\mathrm{Haar}) = \frac{1}{2}\log(27/16) = \frac{1}{4}\log(729/256) > \frac{1}{4}$, hence
+  \[
+    c_3^{\T} \le \frac{1}{\log(729/256)} < 0.9556 < 1.
+  \]
+  Over the symmetric arc family $(-\delta,0,\delta)$, the exact minimum is $c_3^* = 0.940046944829\dots$ (attained at $\delta^* \approx 1.7554$; adversarial search in Layer~3 indicates this is the global minimum over $\mathcal{P}_3(\T)$).
+  \item \textbf{Quartic symmetry breaking at $n = 4$.} Along $\alpha_j(\varepsilon) = \frac{\pi j}{2} + \varepsilon\cos\!\bigl(\frac{\pi j}{2}-\frac{\pi}{4}\bigr) + c\varepsilon^2 (-1)^j$, the quartic coefficient $\widetilde{Q}_4(4;c) := \lim_{\varepsilon\to 0}\varepsilon^{-4}\bigl[\Phi_4^{\T}(\alpha(\varepsilon)) - 3\,D_4^{\T}(\alpha(\varepsilon)\|\mathrm{Haar})\bigr]$ attains its minimum at $c=\frac{7}{4}$ with value
+  \[
+    \widetilde{Q}_4^*(4) := \widetilde{Q}_4(4; \tfrac{7}{4}) = -\frac{63}{8} < 0
+  \]
+  (so $\Phi_4^{\T}(\alpha(\varepsilon)) - 3\,D_4^{\T}(\alpha(\varepsilon)\|\mathrm{Haar}) = -\frac{63}{8}\varepsilon^4 + O(\varepsilon^6) < 0$), hence $c_4^{\T} < 1$ (numerically $c_4^{\T} \le 0.9222$ along $U_4^{(t)}$).
+  \item \textbf{Universal quartic symmetry breaking for all $n \ge 5$.} For every $n \ge 5$, along $\alpha_j(\varepsilon) = \theta_j + \varepsilon\sin\theta_j + c\varepsilon^2\sin(2\theta_j)$ ($\theta_j = \frac{2\pi j}{n}$), both the $O(\varepsilon^2)$ and $O(\varepsilon^3)$ terms of $\PhiT(\alpha(\varepsilon)) - (n-1)\DT(\alpha(\varepsilon)\|\mathrm{Haar})$ vanish identically, and the quartic Rothaus functional $Q_4(n;c) := \lim_{\varepsilon\to 0}\varepsilon^{-4}\bigl[\PhiT(\alpha(\varepsilon)) - (n-1)\DT(\alpha(\varepsilon)\|\mathrm{Haar})\bigr]$ is the exact rational quadratic
+  \begin{equation}\label{eq:Q4-poly}
+    Q_4(n; c) = \frac{n(n-2)(n-3)}{4}\,c^2 - \frac{n(n-2)(3n-5)}{8}\,c + \frac{n(8n^2-23n+17)}{64},
+  \end{equation}
+  whose unique minimum at $c^* = \frac{3n-5}{4(n-3)}$ is strictly negative for every $n \ge 5$:
+  \begin{equation}\label{eq:Q4-star}
+    Q_4^*(n) = -\frac{n(n-1)^2(n+1)}{64(n-3)} < 0 \qquad \forall\, n \ge 5.
+  \end{equation}
+  Consequently, $\frac{n}{2(n-1)} \le c_n^{\T} < 1$ for every $n \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Continuum Free Unitary LSI Symmetry Breaking on $S^1$]
+\label{cor:cont-symmetry-breaking}
+For $c\in\R$ and $|\varepsilon| < (2 + 8|c|)^{-1}$, let $\mu_\varepsilon := (T_\varepsilon)_\#\mathrm{Haar}$ be the pushforward of Haar measure on $\T$ under the smooth diffeomorphism $T_\varepsilon(\theta) := \theta + \varepsilon\sin\theta + c\varepsilon^2\sin(2\theta)$. Then
+\begin{equation}\label{eq:cont-rothaus}
+  \Phi_{\mathrm{H}}(\mu_\varepsilon) - 2\bigl(-\Sigma(\mu_\varepsilon)\bigr)
+  = \left[\left(c - \frac{3}{4}\right)^{\!2} - \frac{1}{16}\right]\varepsilon^4 + O(\varepsilon^6).
+\end{equation}
+Setting $c = \frac{3}{4}$ proves rigorously that the sharp continuum free unitary LSI constant satisfies
+\[
+  \frac{1}{2} \le c_\infty^{\T} := \inf_{\substack{\rho \in C^2(\T),\,\rho > 0\\ \mu \neq \mathrm{Haar}}} \frac{\Phi_{\mathrm{H}}(\mu)}{2\bigl(-\Sigma(\mu)\bigr)} < 1,
+\]
+showing that Haar measure does \emph{not} saturate the sharp free unitary LSI on $S^1$ (in contrast to the semicircle law saturating the free Gaussian LSI on $\R$~\cite{LP2009}).
+\end{corollary}
+
+\begin{theorem}[Unitary Entropy Monotonicity \& Exact $n=2$ Identities]
+\label{thm:entropy-n2}
+\mbox{}\vspace{-0.4\baselineskip}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \textbf{Strict unitary entropy monotonicity.} For every $n\ge 2$ and all $P,Q\in\PNT$,
+  \begin{equation}\label{eq:entropy-mono}
+    \chiT(P \boxtimesT Q) \ge \max\bigl(\chiT(P),\,\chiT(Q)\bigr),
+  \end{equation}
+  with strict inequality $\chiT(P\boxtimesT Q) > \chiT(P)$ whenever $P$ is non-Haar (and symmetrically for $Q$).
+  \item \textbf{Exact $n = 2$ identities.} Let $P(z)=(z-e^{-i\alpha})(z-e^{i\alpha})$ and $Q(z)=(z-e^{-i\beta})(z-e^{i\beta})$ with $\alpha,\beta\in(0,\pi/2)$, so $R = P\boxtimes_2^{\T} Q$ has half-angle $\gamma\in(0,\pi/2)$ determined by $\cos\gamma = \cos\alpha\cos\beta$. Then:
+  \begin{align}
+    \frac{1}{\Phi_2^{\T}(R)} &= \frac{1}{\Phi_2^{\T}(P)} + \frac{1}{\Phi_2^{\T}(Q)} + \frac{1}{2\,\Phi_2^{\T}(P)\,\Phi_2^{\T}(Q)}, \label{eq:n2-stam}\\
+    1 - \mathcal{E}_2^{\T}(R) &= \bigl(1 - \mathcal{E}_2^{\T}(P)\bigr)\bigl(1 - \mathcal{E}_2^{\T}(Q)\bigr), \label{eq:n2-epi}\\
+    \bigl(\KT_P(\KT_P)^\top + \KT_Q(\KT_Q)^\top\bigr)\big|_{\mathbf{1}^\perp} &= \left(1 - \frac{\sin^2\alpha\sin^2\beta}{\sin^2\gamma}\right) I_{\mathbf{1}^\perp} \prec I_{\mathbf{1}^\perp}, \label{eq:n2-gram}\\
+    \LT(R)^+ - \KT_P \LT(P)^+ (\KT_P)^\top - \KT_Q \LT(Q)^+ (\KT_Q)^\top &= \frac{2\sin^2\alpha\sin^2\beta\,(1+\cos^2\gamma)}{\sin^2\gamma}\, \Pi_{\mathbf{1}^\perp}, \label{eq:n2-invL}
+  \end{align}
+  establishing the exact $n=2$ Unitary Stam, Compact Unitary EPI, Strict Gram Contraction, and Inverse-Laplacian identities (where the right-hand side of~\eqref{eq:n2-invL} is strictly positive definite on $\mathbf{1}^\perp$), with $\LT(\cdot)^+$ the Moore--Penrose pseudoinverse and $\Pi_{\mathbf{1}^\perp} = I_2 - \frac{1}{2}\mathbf{1}\mathbf{1}^\top$.
+\end{enumerate}
+\end{theorem}
+
+The exact $n=2$ formulas~\eqref{eq:n2-stam}--\eqref{eq:n2-invL} and extensive adversarial tests for $n=3,\dots,6$ (Section~\ref{sec:entropy-conj}) motivate two sharp all-$n$ conjectures, whose conditional consequences we prove in Proposition~\ref{prop:conditional}.
+
+\begin{conjecture}[All-$n$ Unitary Gram Contraction, Unitary Stam, and Compact Unitary EPI]
+\label{conj:gram-stam-epi}
+For all $n \ge 2$ and all $P,Q\in\PNT$ with $R = P\boxtimesT Q$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,nosep]
+  \item \emph{Unitary Gram Contraction:} $\bigl(\KT_P(\KT_P)^\top + \KT_Q(\KT_Q)^\top\bigr)\big|_{\mathbf{1}^\perp} \preceq I_{\mathbf{1}^\perp}$.
+  \item \emph{Unitary Stam Inequality:} $\PhiT(R)^{-1} \ge \PhiT(P)^{-1} + \PhiT(Q)^{-1}$.
+  \item \emph{Compact Unitary Entropy Power Inequality:} $1 - \ET(R) \le \bigl(1 - \ET(P)\bigr)\bigl(1 - \ET(Q)\bigr)$, and equivalently $T_n(R) \ge T_n(P) + T_n(Q)$ where $T_n(P) := -\log(1 - \ET(P))$.
+\end{enumerate}
+\end{conjecture}
+
+\begin{conjecture}[Universal Tri-Geometry Inverse-Laplacian Inequality and $\Psi_n$-Stam]
+\label{conj:tri-geometry}
+For all $n \ge 2$, across all three finite free geometries---unitary on $\T$ ($\boxtimesT$), additive on $\R$ ($\boxplus_n$), and positive multiplicative on $\R_+$ ($\boxtimes_n$)---with score-transport Jacobians $K_P,K_Q$ (angular Jacobians $\partial\gamma_\ell/\partial\alpha_i$ on $\T$, linear root Jacobians on $\R$, and logarithmic root Jacobians $\partial\log\nu_\ell/\partial\log\lambda_i$ on $\R_+$) and root-interaction Laplacians $L(P),L(Q),L(R)$:
+\begin{equation}\label{eq:tri-invL}
+  K_P L(P)^+ K_P^\top + K_Q L(Q)^+ K_Q^\top \preceq L(R)^+ \qquad \text{on } \mathbf{1}^\perp,
+\end{equation}
+and consequently the reciprocal Fisher dissipation $\Psi_n(P) := \langle v(P), L(P)v(P)\rangle$ is superadditive: $\Psi_n(R)^{-1} \ge \Psi_n(P)^{-1} + \Psi_n(Q)^{-1}$.
+\end{conjecture}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Property} & \textbf{Additive on $\R$ ($\boxplus_n$)} & \textbf{Multiplicative on $\R_+$ ($\boxtimes_n$)} & \textbf{Unitary on $\T$ ($\boxtimesT$)} \\
+\midrule
+Equilibrium & Hermite $H_n$ & Laguerre $L_n^{(\alpha)}$ & Haar $z^n - e^{i\phi}$ \\
+Score $v_j$ & $\sum_{k\neq j}\frac{1}{\lambda_j-\lambda_k}$ & $\sum_{k\neq j}\frac{\lambda_j+\lambda_k}{2(\lambda_j-\lambda_k)}$ & $\frac{1}{2}\sum_{k\neq j}\cot\frac{\alpha_j-\alpha_k}{2}$ \\
+Heat generator & $-\frac{1}{2}\partial_x^2$~\cite{MSS2022} & $-\frac{1}{2}\Theta(\Theta - n)$~\cite{Marcus2021,Eriksson2026} & $\frac{1}{2}(\Theta^2 - n\Theta)$ (Thm~\ref{thm:heat-lsi}) \\
+$K_P > 0$ mechanism & Real interlacing~\cite{Eriksson2026} & Positive interlacing~\cite{Eriksson2026} & Finite Blaschke product (Thm~\ref{thm:transport}) \\
+Laplacian $L_{jk}$ ($j\neq k$) & $-(\lambda_j-\lambda_k)^{-2}$ & $-\lambda_j\lambda_k(\lambda_j-\lambda_k)^{-2}$ & $-\frac{1}{4}\csc^2\frac{\alpha_j-\alpha_k}{2}$ \\
+$12 L_4$ at equilibrium & $2L(L+I_n)$ (Hermite~\cite{ABCOP1979}) & Laguerre identity~\cite{ABCOP1979} & $2\LT(\LT+I_n)$ (Haar, Thm~\ref{thm:cs}) \\
+Bakry--\'Emery floor & Quadratic only~\cite{Eriksson2026} & Quadratic~\cite{Eriksson2026} & Curvature $+\frac{n}{4}\PhiT$ + quadratic (Thm~\ref{thm:heat-lsi}) \\
+LSI sharp at equilibrium? & Gaussian/Hermite~\cite{LP2009,Eriksson2026} & Open & \textbf{Only $n=2$; broken $\forall n\ge 3$ \& $S^1$} (Thm~\ref{thm:symmetry-breaking}) \\
+\bottomrule
+\end{tabular}}
+\caption{Structural comparison across the three finite free probability geometries ($\R$, $\R_+$, $\T$).}
+\label{tab:tri-geo}
+\end{table}
+
+%======================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:transport}}{1.1}: Score Transport and Blaschke Positivity}
+\label{sec:transport}
+%======================================================================
+
+We begin by proving root simplicity of $P \boxtimesT Q$ and the exact finite Blaschke-product representation of $\KT_P$, from which universal score transport and $\ell^p$-monotonicity follow cleanly.
+
+\subsection{Finite Blaschke-Product Proof of Simplicity and Strict Positivity}
+
+Let $P(z) = \prod_{j=1}^n (z - z_j) \in \PNT$ and $Q(z) = \sum_{k=0}^n q_k z^{n-k} \in \PNT$ ($q_0 = 1$). Fix $i \in \{1,\dots,n\}$ and factor $P(z) = (z - z_i) S_i(z)$, where $S_i(z) = \prod_{j\neq i}(z - z_j) = \sum_{m=0}^{n-1} s_m z^{n-1-m}$ ($s_0 = 1$). Consider the one-parameter family obtained by rotating the $i$-th root:
+\[
+  P_\theta(z) := (z - e^{i\theta} z_i) S_i(z) = \sum_{k=0}^n (s_k - e^{i\theta} z_i s_{k-1}) z^{n-k},
+\]
+with $s_{-1} = s_n = 0$. Define the degree-$(n-1)$ derivative and polar polynomials of $Q$:
+\begin{align*}
+  Q_{\mathrm{der}}(z) &:= \frac{1}{n}Q'(z) = \sum_{k=0}^{n-1}\frac{n-k}{n} q_k z^{n-1-k}, \\
+  Q_{\mathrm{pol}}(z) &:= Q(z) - \frac{z}{n}Q'(z) = \sum_{m=0}^{n-1}\frac{m+1}{n} q_{m+1} z^{n-1-m}.
+\end{align*}
+
+\begin{lemma}[Blaschke-Product Decomposition of $P_\theta \boxtimesT Q$]
+\label{lem:blaschke}
+Let $A_i := S_i \boxtimes_{n-1}^{\T} Q_{\mathrm{der}}$ and $B_i := S_i \boxtimes_{n-1}^{\T} Q_{\mathrm{pol}}$, where $\boxtimes_{n-1}^{\T}$ acts on degree-$(n-1)$ polynomials as in~\eqref{eq:conv}. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,nosep]
+  \item For every $\theta \in \R$, $(P_\theta \boxtimesT Q)(z) = z A_i(z) + e^{i\theta} z_i B_i(z)$.
+  \item $A_i$ is monic of degree $n-1$ and every root $\zeta$ of $A_i$ satisfies $|\zeta| \le r_Q := \max\{|\mu| : Q'(\mu)=0\} < 1$.
+  \item $B_i(z) = \eta_i A_i^*(z)$, where $A_i^*(z) := z^{n-1}\overline{A_i(1/\bar{z})} = \sum_{k=0}^{n-1}\overline{a_k}\,z^k$ (for $A_i(z) = \sum_{k=0}^{n-1} a_k z^{n-1-k}$, with complex conjugation of coefficients) is the reciprocal polynomial of $A_i$ and $\eta_i := (-1)^{n-1} s_{n-1} q_n \in \T$ ($|\eta_i|=1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} Expanding~\eqref{eq:conv} for $P_\theta \boxtimesT Q$ gives
+\[
+  (P_\theta \boxtimesT Q)(z) = \sum_{k=0}^{n-1}\frac{(-1)^k}{\binom{n}{k}} s_k q_k z^{n-k}
+  - e^{i\theta} z_i \sum_{k=1}^n \frac{(-1)^k}{\binom{n}{k}} s_{k-1} q_k z^{n-k}.
+\]
+Using $\frac{1}{\binom{n}{k}} = \frac{n-k}{n}\frac{1}{\binom{n-1}{k}}$ in the first sum yields $z(S_i \boxtimes_{n-1}^{\T} Q_{\mathrm{der}})(z) = z A_i(z)$. Re-indexing $m = k-1$ in the second sum and using $-\frac{(-1)^{m+1}}{\binom{n}{m+1}} = +\frac{(-1)^m}{\binom{n-1}{m}}\frac{m+1}{n}$ yields $+e^{i\theta} z_i (S_i \boxtimes_{n-1}^{\T} Q_{\mathrm{pol}})(z) = +e^{i\theta} z_i B_i(z)$. Note also that the linear map $T_Q^{\boxtimes}(f) := f \boxtimesT Q$ applied to $S_i$ (viewed as a polynomial of formal degree $\le n$ with $z^n$-coefficient $0$) gives $T_Q^{\boxtimes}(S_i) = -B_i$.
+
+\textbf{(b)} Because $Q \in \PNT$ has $n\ge 2$ \emph{distinct} roots on $\T$, the Gauss--Lucas theorem places all $n-1$ roots of $Q_{\mathrm{der}} = \frac{1}{n}Q'$ inside the convex hull of the roots of $Q$. The only points of this convex hull on $\T$ are the roots of $Q$ themselves, where $Q' \neq 0$ by simplicity. Hence $r_Q := \max\{|\mu| : Q'(\mu)=0\} < 1$, so all roots of $Q_{\mathrm{der}}$ lie in the closed circular region $K := \{z \in \C : |z| \le r_Q\} \subset \D$. Since $S_i$ is monic with all $n-1$ roots on $\T$ and $Q_{\mathrm{der}}$ is monic with all $n-1$ roots in $K$, passing to ascending powers via the inversion $w = 1/z$ (which maps $K$ to the closed circular region $\{|w|\ge 1/r_Q\}\cup\{\infty\}\subset\widehat{\C}$ and $\T$ to $\T$, with zero-roots of $Q_{\mathrm{der}}$ handled at $\infty$ by continuity) and applying Szeg\H{o}'s circular composition theorem~\cite[Theorem~3.4.1d]{RS2002} (noting that the $(-1)^k$ factor in $\boxtimes_{n-1}^{\T}$ replaces $z$ by $-z$ relative to unsigned Schur--Szeg\H{o} composition, sending $-\lambda\mu$ to $+\lambda\mu$, while $K$ is rotationally symmetric) implies that $A_i = S_i \boxtimes_{n-1}^{\T} Q_{\mathrm{der}}$ is monic of degree $n-1$ and every root $\zeta$ of $A_i$ has the form $\zeta = \lambda \mu$ with $\lambda \in \T$ (a root of $S_i$) and $\mu \in K$, hence $|\zeta| = |\mu| \le r_Q < 1$. (Notice this proof uses only that the roots of $S_i$ lie on $\T$, not that they are distinct; while unit-circle root preservation of $\boxtimesT$ is classical~\cite{MSS2022,RS2002}, Lemma~\ref{lem:blaschke} supplies the explicit Blaschke-product Jacobian representation below.)
+
+\textbf{(c)} Because all roots of $S_i$ and $Q$ lie on $\T$ ($z_j^{-1} = \bar{z}_j$), their coefficients satisfy the self-reciprocity identities $\overline{s_{n-1-m}} = \overline{s_{n-1}}\,s_m$ and $\overline{q_{n-k}} = \overline{q_n}\,q_k$, with $|s_{n-1}| = |q_n| = 1$. Computing $A_i^*(z) = z^{n-1}\overline{A_i(1/\bar{z})}$ and substituting $m = n-1-k$ gives
+\begin{align*}
+  A_i^*(z) &= \sum_{k=0}^{n-1}\frac{(-1)^k}{\binom{n-1}{k}}\overline{s_k}\,\frac{n-k}{n}\overline{q_k}\,z^k
+  = \sum_{m=0}^{n-1}\frac{(-1)^{n-1-m}}{\binom{n-1}{m}}\overline{s_{n-1-m}}\,\frac{m+1}{n}\overline{q_{n-1-m}}\,z^{n-1-m} \\
+  &= (-1)^{n-1}\overline{s_{n-1}}\,\overline{q_n}\sum_{m=0}^{n-1}\frac{(-1)^m}{\binom{n-1}{m}}s_m\,\frac{m+1}{n}q_{m+1}\,z^{n-1-m}
+  = \overline{\eta_i}\,B_i(z).
+\end{align*}
+Multiplying by $\eta_i \in \T$ gives $B_i(z) = \eta_i A_i^*(z)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}\textup{(i)}]
+Let $\zeta_1^{(i)},\dots,\zeta_{n-1}^{(i)} \in \{|z|\le r_Q\}\subset\D$ be the roots of $A_i$. Then $A_i^*(z) = \prod_{r=1}^{n-1}(1 - \overline{\zeta_r^{(i)}} z)$ is zero-free on $\overline{\D}$, and by Lemma~\ref{lem:blaschke}(a),(c),
+\[
+  (P_\theta \boxtimesT Q)(z) = 0 \iff \Phi_i(z) := \frac{z A_i(z)}{A_i^*(z)} = z\prod_{r=1}^{n-1}\frac{z - \zeta_r^{(i)}}{1 - \overline{\zeta_r^{(i)}} z} = -e^{i\theta} z_i \eta_i.
+\]
+Thus $\Phi_i$ is a finite Blaschke product of degree $n$, mapping $\T$ onto $\T$ with winding number $n$. Writing $z = e^{i\gamma}$, its logarithmic angular derivative is the strictly positive Poisson-kernel sum
+\begin{equation}\label{eq:blaschke-speed}
+  \frac{d}{d\gamma}\arg\Phi_i(e^{i\gamma}) = \operatorname{Re}\!\left(\frac{e^{i\gamma}\Phi_i'(e^{i\gamma})}{\Phi_i(e^{i\gamma})}\right)
+  = 1 + \sum_{r=1}^{n-1}\frac{1 - |\zeta_r^{(i)}|^2}{|e^{i\gamma} - \zeta_r^{(i)}|^2} > 0 \qquad \forall\, \gamma \in \R.
+\end{equation}
+Because $\gamma \mapsto \arg\Phi_i(e^{i\gamma})$ is strictly increasing and increases by $2\pi n$ over $[0,2\pi)$, the equation $\Phi_i(e^{i\gamma}) = -e^{i\theta} z_i \eta_i$ has \emph{exact} multiplicity $1$ at each of its $n$ solutions $w_\ell(\theta) = e^{i\gamma_\ell(\theta)} \in \T$. Taking $\theta = 0$ proves $R = P\boxtimesT Q \in \PNT$ (simple roots on $\T$).
+
+Differentiating $\arg\Phi_i(e^{i\gamma_\ell(\theta)}) = \theta + \arg(-z_i\eta_i)$ with respect to $\theta$ at $\theta = 0$ immediately gives
+\[
+  (\KT_P)_{\ell i} = \left.\frac{\partial \gamma_\ell}{\partial\theta}\right|_{\theta=0}
+  = \left(1 + \sum_{r=1}^{n-1}\frac{1 - |\zeta_r^{(i)}|^2}{|w_\ell - \zeta_r^{(i)}|^2}\right)^{\!-1}.
+\]
+On the other hand, differentiating $0 = R_\theta(w_\ell(\theta)) = z A_i(z) + e^{i\theta}z_i B_i(z)\big|_{z=w_\ell(\theta)}$ at $\theta=0$ gives $i w_\ell R'(w_\ell)\frac{\partial\gamma_\ell}{\partial\theta} + i z_i B_i(w_\ell) = 0$; since $B_i = -T_Q^{\boxtimes}(P/(z-z_i))$, this yields $(\KT_P)_{\ell i} = \frac{z_i}{w_\ell}\frac{T_Q^{\boxtimes}(P/(z-z_i))(w_\ell)}{R'(w_\ell)}$.
+
+For the quantitative bounds in~\eqref{eq:blaschke-K}, every $|\zeta| \le r_Q < 1$ and $w \in \T$ satisfy $\frac{1-r_Q}{1+r_Q} \le \frac{1-|\zeta|^2}{|w-\zeta|^2} \le \frac{1+r_Q}{1-r_Q}$, so the denominator in~\eqref{eq:blaschke-speed} lies in $\bigl[\frac{n-(n-2)r_Q}{1+r_Q},\,\frac{n+(n-2)r_Q}{1-r_Q}\bigr]$; inverting gives~\eqref{eq:blaschke-K}.
+
+Finally, $\KT_P$ is doubly stochastic: (a) rotating all roots of $P$ simultaneously by $\theta$ rotates all roots of $R$ by $\theta$, so $\sum_{i=1}^n (\KT_P)_{\ell i} = 1$ (row-stochastic); (b) rotating only $z_i \mapsto e^{i\theta} z_i$ multiplies the constant term $r_n(\theta) = (-1)^n p_n(\theta) q_n$ by $e^{i\theta}$, so $\sum_{\ell=1}^n \gamma_\ell(\theta) = \sum_{\ell=1}^n \gamma_\ell(0) + \theta$, and differentiating at $\theta=0$ gives $\sum_{\ell=1}^n (\KT_P)_{\ell i} = 1$ (column-stochastic).
+\end{proof}
+
+\begin{remark}\label{rem:simple-plus-weak}
+Lemma~\ref{lem:blaschke} and the Blaschke-product argument above require root simplicity \emph{only} on $Q$, and merely that all roots of $P$ lie on $\T$ (multiplicities allowed). Thus $P \boxtimesT Q \in \PNT$ whenever $P$ has all roots on $\T$ and $Q \in \PNT$.
+\end{remark}
+
+\subsection{Score Transport, \texorpdfstring{$\ell^p$}{lp}-Monotonicity, and Calogero--Sutherland Floor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}\textup{(ii)--(iv)}]
+\textbf{(ii)} Let $\Theta := z\frac{d}{dz}$ be the Euler operator, and define $F_P(z) := (\Theta^2 - n\Theta)P(z) = z^2 P''(z) - (n-1)z P'(z)$. Since $(\Theta^2 - n\Theta)(z^{n-k}) = -k(n-k) z^{n-k}$, both the $k=0$ ($z^n$) and $k=n$ ($z^0$) terms vanish, so $\deg F_P \le n-1$. Moreover, $\Theta^2 - n\Theta$ is diagonal in the monomial basis and therefore commutes with $T_Q^{\boxtimes}$: $T_Q^{\boxtimes}(F_P) = F_R$.
+
+At any root $z_j = e^{i\alpha_j}$ of $P$, using $\frac{P''(z_j)}{P'(z_j)} = 2\sum_{k\neq j}\frac{1}{z_j - z_k}$ and $\frac{z_j+z_k}{z_j-z_k} = -i\cot\frac{\alpha_j-\alpha_k}{2}$, we obtain
+\begin{equation}\label{eq:FP-at-zj}
+  \frac{F_P(z_j)}{z_j P'(z_j)} = \frac{z_j P''(z_j)}{P'(z_j)} - (n-1)
+  = \sum_{k\neq j}\left(\frac{2 z_j}{z_j - z_k} - 1\right)
+  = \sum_{k\neq j}\frac{z_j + z_k}{z_j - z_k}
+  = -2 i\,\vT_j(P).
+\end{equation}
+Since $\deg F_P \le n-1$ and $z_1,\dots,z_n$ are distinct, Lagrange interpolation gives
+\[
+  F_P(z) = \sum_{j=1}^n F_P(z_j)\frac{P(z)}{P'(z_j)(z - z_j)} = -2 i \sum_{j=1}^n \vT_j(P)\, z_j\,\frac{P(z)}{z - z_j}.
+\]
+Applying $T_Q^{\boxtimes}$ to both sides and evaluating at any root $w_\ell$ of $R = P\boxtimesT Q$ gives
+\[
+  -2i\,w_\ell R'(w_\ell)\,\vT_\ell(R) = F_R(w_\ell) = (T_Q^{\boxtimes} F_P)(w_\ell)
+  = -2i\sum_{j=1}^n \vT_j(P)\,z_j\,T_Q^{\boxtimes}\!\left(\frac{P}{z-z_j}\right)(w_\ell).
+\]
+Dividing by $-2i\,w_\ell R'(w_\ell) \neq 0$ (guaranteed by part~(i)) yields $\vT_\ell(R) = \sum_{j=1}^n (\KT_P)_{\ell j}\vT_j(P)$, i.e., $\vT(R) = \KT_P \vT(P)$. Symmetry of $\boxtimesT$ gives $\vT(R) = \KT_Q \vT(Q)$.
+
+\textbf{(iii)} Because $\KT_P$ is doubly stochastic, Jensen's inequality applied to the convex function $x \mapsto |x|^p$ ($1 \le p < \infty$) yields
+\[
+  \sum_{\ell=1}^n |\vT_\ell(R)|^p
+  = \sum_{\ell=1}^n \left|\sum_{j=1}^n (\KT_P)_{\ell j}\vT_j(P)\right|^p
+  \le \sum_{\ell=1}^n \sum_{j=1}^n (\KT_P)_{\ell j}|\vT_j(P)|^p
+  = \sum_{j=1}^n |\vT_j(P)|^p,
+\]
+and the $p=\infty$ bound follows immediately from row-stochasticity. When $p \in (1,\infty)$ and $P$ is non-Haar, $\vT(P)$ is not constant (since $\sum_j \vT_j(P)=0$ and $\vT(P)\neq 0$ by Theorem~\ref{thm:heat-lsi}(v), whose proof does not use strictness here); since $(\KT_P)_{\ell j} > 0$ for all $\ell,j$, strict convexity of $|x|^p$ makes Jensen's inequality strict.
+
+\textbf{(iv)} Expanding $\PhiT(P) = \sum_{j=1}^n \bigl(\frac{1}{2}\sum_{k\neq j}\cot\frac{\alpha_j-\alpha_k}{2}\bigr)^2$ into diagonal ($k=m$) and off-diagonal ($k\neq m$) sums and using $\cot^2 u = \csc^2 u - 1$ gives
+\begin{align*}
+  \PhiT(P) &= \frac{1}{4}\sum_{j\neq k}\cot^2\!\left(\frac{\alpha_j-\alpha_k}{2}\right)
+  + \frac{1}{4}\sum_{\substack{j,k,m\\ \text{distinct}}}\cot\!\left(\frac{\alpha_j-\alpha_k}{2}\right)\cot\!\left(\frac{\alpha_j-\alpha_m}{2}\right) \\
+  &= \frac{1}{2}\sum_{j<k}\csc^2\!\left(\frac{\alpha_j-\alpha_k}{2}\right) - \frac{n(n-1)}{4}
+  + \frac{1}{2}\sum_{j<k<m}\!\Bigl(\cot_{jk}\cot_{jm} + \cot_{kj}\cot_{km} + \cot_{mj}\cot_{mk}\Bigr),
+\end{align*}
+where $\cot_{ab} := \cot\frac{\alpha_a-\alpha_b}{2}$. For any three angles with $x+y+z=0$, the trigonometric identity $\cot x\cot y + \cot y\cot z + \cot z\cot x = 1$ implies (after flipping one sign in each pair)
+\[
+  \cot_{jk}\cot_{jm} + \cot_{kj}\cot_{km} + \cot_{mj}\cot_{mk} = -1.
+\]
+Since there are $\binom{n}{3}$ unordered triples, the off-diagonal sum equals $-\frac{1}{2}\binom{n}{3} = -\frac{n(n-1)(n-2)}{12}$. Combining with $-\frac{n(n-1)}{4}$ gives
+\[
+  \PhiT(P) = \Tr\bigl(\LT(P)\bigr) - \frac{n(n-1)}{4} - \frac{n(n-1)(n-2)}{12} = \Tr\bigl(\LT(P)\bigr) - \frac{n(n^2-1)}{12},
+\]
+which is~\eqref{eq:cs-floor}. Equality holds if and only if $\PhiT(P)=0$, i.e., $P$ is Haar.
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:heat-lsi}}{1.2}: Heat Flow, Nonlinear Bakry--\'Emery, and Logarithmic LSI}
+\label{sec:heat-lsi}
+%======================================================================
+
+\subsection{Root Simplicity of the Circular Heat Kernel \texorpdfstring{$U_n^{(t)}$}{Un(t)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heat-lsi}\textup{(i)}]
+The semigroup law $U_n^{(s)}\boxtimesT U_n^{(t)} = U_n^{(s+t)}$ is immediate from~\eqref{eq:conv} and~\eqref{eq:heat-kernel}, since $e^{-\frac{s}{2}k(n-k)}e^{-\frac{t}{2}k(n-k)} = e^{-\frac{s+t}{2}k(n-k)}$ and the $(-1)^k\binom{n}{k}$ factors cancel. Because the constant term ($k=n$) of $U_n^{(t)}$ is $(-1)^n$, the constant term of $P_t = P\boxtimesT U_n^{(t)}$ is $(-1)^n p_n (-1)^n = p_n$ for all $t\ge 0$, while every intermediate coefficient $p_k(t) = p_k e^{-\frac{t}{2}k(n-k)}$ ($1\le k\le n-1$) decays at rate at least $e^{-\frac{n-1}{2}t}$; hence $P_t \to z^n + p_n$ exponentially as $t \to \infty$.
+
+While unit-circle root location of $U_n^{(t)}$ (the partition function of the complete-graph ferromagnetic Ising model / finite free unitary Brownian motion kernel) is known from the Lee--Yang theorem and Kabluchko's analysis~\cite{Kabluchko2022}, we give a completely self-contained two-step proof that $U_n^{(t)} \in \PNT$ with \emph{simple} roots for every $t > 0$ (whereupon $P_t = P\boxtimesT U_n^{(t)} \in \PNT$ follows immediately from Theorem~\ref{thm:transport}(i)).
+
+\textbf{Step 1 (All roots of $U_n^{(t)}$ lie on $\T$).} For any $\delta > 0$, set $r := e^{-\delta}\in(0,1)$ and define
+\[
+  V_n^{(\delta)}(z) := \frac{(z - r)^n + (r z - 1)^n}{1 + r^n}.
+\]
+Because $M_r(z) := \frac{z - r}{1 - r z}$ is a M\"obius automorphism of $\D$ mapping $\T$ bijectively onto $\T$, we have
+\[
+  V_n^{(\delta)}(z) = 0 \iff \bigl(M_r(z)\bigr)^n = (-1)^{n-1}.
+\]
+Since $(-1)^{n-1}$ has $n$ distinct $n$-th roots on $\T$, $V_n^{(\delta)}$ has $n$ simple roots on $\T$, i.e., $V_n^{(\delta)} \in \PNT$ for every $\delta > 0$. Expanding $(z-r)^n$ and $(rz-1)^n$ gives
+\[
+  V_n^{(\delta)}(z) = \sum_{k=0}^n (-1)^k\binom{n}{k}\frac{r^k + r^{n-k}}{1+r^n} z^{n-k}
+  = \sum_{k=0}^n (-1)^k\binom{n}{k}\frac{\cosh\!\bigl((\tfrac{n}{2}-k)\delta\bigr)}{\cosh\!\bigl(\tfrac{n}{2}\delta\bigr)} z^{n-k}.
+\]
+For fixed $t > 0$ and integer $m \ge 1$, set $\delta_m := \sqrt{t/m}$. By Theorem~\ref{thm:transport}(i), $\PNT$ is closed under $\boxtimesT$, so the $m$-fold convolution power $(V_n^{(\delta_m)})^{\boxtimes_n^{\T} m}$ lies in $\PNT$ for every $m \ge 1$. As $m \to \infty$,
+\[
+  \left(\frac{\cosh\!\bigl((\tfrac{n}{2}-k)\sqrt{t/m}\bigr)}{\cosh\!\bigl(\tfrac{n}{2}\sqrt{t/m}\bigr)}\right)^{\!m}
+  = \left(1 + \frac{\bigl((\tfrac{n}{2}-k)^2 - (\tfrac{n}{2})^2\bigr) t}{2m} + O(m^{-2})\right)^{\!m}
+  \longrightarrow e^{-\frac{t}{2}k(n-k)}
+\]
+for every $k=0,\dots,n$. Thus $(V_n^{(\sqrt{t/m})})^{\boxtimes_n^{\T} m} \to U_n^{(t)}$ coefficientwise. By Hurwitz's theorem (continuity of polynomial roots), all $n$ roots of $U_n^{(t)}$ lie on $\T$ for every $t > 0$.
+
+\textbf{Step 2 (All roots of $U_n^{(t)}$ are simple for every $t > 0$).} Define the entire function in $\theta\in\C$,
+\[
+  v(\theta, t) := e^{\frac{n^2}{8}t}\,(-i)^n e^{-i n\theta/2}\,U_n^{(t)}(e^{i\theta})
+  = (-i)^n \sum_{k=0}^n (-1)^k\binom{n}{k} e^{\frac{t}{2}(\frac{n}{2}-k)^2} e^{i(\frac{n}{2}-k)\theta}.
+\]
+Because $\partial_t\bigl(e^{\frac{t}{2}(\frac{n}{2}-k)^2}\bigr) = \frac{1}{2}(\frac{n}{2}-k)^2 e^{\frac{t}{2}(\frac{n}{2}-k)^2}$ while $\partial_\theta^2\bigl(e^{i(\frac{n}{2}-k)\theta}\bigr) = -(\frac{n}{2}-k)^2 e^{i(\frac{n}{2}-k)\theta}$, $v$ satisfies the exact backward heat equation
+\[
+  \partial_t v(\theta, t) = -\frac{1}{2}\,\partial_\theta^2 v(\theta, t),
+  \qquad \text{hence}\quad (-\partial_t)^j v(\theta, t) = \frac{1}{2^j}\,\partial_\theta^{2j} v(\theta, t) \quad \forall\, j \ge 0.
+\]
+Suppose for contradiction that for some $t_0 > 0$, $U_n^{(t_0)}$ has a root $e^{i\theta_0}\in\T$ of multiplicity $m \ge 2$. Write the entire Taylor series $v(\theta_0 + w, t_0) = \sum_{r=m}^\infty a_r w^r$ with $a_m = c \neq 0$; because $v(\cdot, t_0)$ is a finite exponential polynomial of frequency at most $n/2$, its Taylor coefficients satisfy $|a_r| \le C_0 \frac{(n/2)^r}{r!}$ for all $r \ge m$. Applying the backward heat series term-by-term (justified by absolute convergence of the double sum) at $w = \sqrt{\tau}\,\xi$ ($\tau \in (0, t_0)$, $|\xi| \le R$) gives
+\[
+  v(\theta_0 + \sqrt{\tau}\,\xi,\, t_0 - \tau)
+  = \sum_{r=m}^\infty a_r\,\tau^{r/2}\sum_{j=0}^{\lfloor r/2\rfloor}\frac{r!}{j!\,2^j\,(r-2j)!}\,\xi^{r-2j}
+  = \sum_{r=m}^\infty a_r\,\tau^{r/2}\,P_r^+(\xi),
+\]
+where $P_r^+(\xi) := \sum_{j=0}^{\lfloor r/2\rfloor}\frac{r!}{j!\,2^j\,(r-2j)!}\,\xi^{r-2j} = (-i)^r\He_r(i\xi)$. On $|\xi| \le R$, we have $|P_r^+(\xi)| \le \sum_{j=0}^{\lfloor r/2\rfloor}\frac{r!}{j!\,2^j(r-2j)!}R^{r-2j} \le r!\,e^{1/2}(1+R)^r$, so $|a_r P_r^+(\xi)| \le C_0 e^{1/2}\bigl(\frac{n(1+R)}{2}\bigr)^r$. Hence for $\tau < \bigl(\frac{2}{n(1+R)}\bigr)^2$ the remainder $r \ge m+1$ is $O(\tau^{(m+1)/2})$ uniformly on $|\xi| \le R$, and therefore
+\[
+  \tau^{-m/2}\,v(\theta_0 + \sqrt{\tau}\,\xi,\, t_0 - \tau)
+  \;\xrightarrow{\;\tau \downarrow 0\;}\;
+  c\,P_m^+(\xi) = c\,(-i)^m \He_m(i\xi)
+\]
+uniformly on every compact disk $|\xi| \le R \subset \C$. Because every coefficient of $P_m^+(\xi)$ is strictly positive and has the same parity as $m$, $P_m^+(\xi)$ has zero real roots when $m\ge 2$ is even and only $\xi=0$ as a real root when $m\ge 3$ is odd; in either case $P_m^+$ has at least $2\lfloor m/2\rfloor \ge 2$ strictly non-real roots (in fact all $m$ roots are purely imaginary). By Hurwitz's theorem, for sufficiently small $\tau \in (0, t_0)$ there exists $\theta_* \in \C\setminus\R$ with $v(\theta_*, t_0 - \tau) = 0$, giving a root $z_* = e^{i\theta_*} \notin \T$ of $U_n^{(t_0-\tau)}$ and contradicting Step~1.
+\end{proof}
+
+\subsection{Unitary de Bruijn, Nonlinear Bakry--\'Emery, Costa Concavity, and Logarithmic LSI}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heat-lsi}\textup{(ii)--(v)}]
+\textbf{(ii)} Differentiating $P_t(z) = \sum_{k=0}^n p_k e^{-\frac{t}{2}k(n-k)} z^{n-k}$ in $t$ gives the exact PDE
+\[
+  \partial_t P_t(z) = \frac{1}{2}(\Theta^2 - n\Theta)P_t(z) = \frac{1}{2} F_{P_t}(z).
+\]
+Differentiating $P_t(e^{i\alpha_j(t)}) = 0$ with respect to $t$ gives $0 = (\partial_t P_t)(z_j) + i z_j P_t'(z_j)\dot{\alpha}_j$. By~\eqref{eq:FP-at-zj}, $(\partial_t P_t)(z_j) = \frac{1}{2} F_{P_t}(z_j) = -i z_j P_t'(z_j)\vT_j(P_t)$. Dividing by $i z_j P_t'(z_j) \neq 0$ yields the circular Dyson gradient flow $\dot{\alpha}_j(t) = \vT_j(P_t)$.
+
+Differentiating $\chiT(P_t)$ and $\PhiT(P_t)$ along $\dot{\alpha} = \vT(P_t)$ via the chain rule immediately gives~\eqref{eq:debruijn}:
+\begin{align*}
+  \frac{d}{dt}\chiT(P_t) &= \sum_{j<k}\frac{1}{2}\cot\!\left(\frac{\alpha_j-\alpha_k}{2}\right)(\dot{\alpha}_j - \dot{\alpha}_k) = \sum_{j=1}^n \vT_j(P_t)\,\dot{\alpha}_j = \PhiT(P_t), \\
+  \frac{d}{dt}\PhiT(P_t) &= 2\sum_{j=1}^n \vT_j(P_t)\frac{d}{dt}\vT_j(P_t)
+  = -2\sum_{j<k}\frac{(\vT_j(P_t) - \vT_k(P_t))^2}{4\sin^2\!\bigl(\frac{\alpha_j-\alpha_k}{2}\bigr)}
+  = -2\bigl\langle \vT(P_t),\,\LT(P_t)\vT(P_t)\bigr\rangle.
+\end{align*}
+
+\textbf{(iii)} Let $v = \vT(P)$ and $u_{jk} := \frac{\alpha_j-\alpha_k}{2}$. Applying the Pythagorean identity $\frac{1}{4\sin^2 u} = \frac{1}{4} + \frac{1}{4}\cot^2 u$ directly to the quadratic form $\langle v, \LT(P) v\rangle = \sum_{j<k}\frac{(v_j-v_k)^2}{4\sin^2 u_{jk}}$ yields
+\begin{equation}\label{eq:pythag-split}
+  \bigl\langle v,\,\LT(P) v\bigr\rangle
+  = \frac{1}{4}\sum_{j<k}(v_j - v_k)^2 + \frac{1}{4}\sum_{j<k}(v_j - v_k)^2\cot^2 u_{jk}.
+\end{equation}
+For the first sum, since $\sum_{j=1}^n v_j = 0$, we have $\sum_{j<k}(v_j - v_k)^2 = n\|v\|_2^2 = n\PhiT(P)$, contributing exactly $\frac{n}{4}\PhiT(P)$. For the second sum, note that
+\begin{equation}\label{eq:score-pair-sum}
+  \sum_{j<k}\frac{1}{2}(v_j - v_k)\cot u_{jk} = \sum_{j=1}^n v_j \left(\frac{1}{2}\sum_{k\neq j}\cot u_{jk}\right) = \sum_{j=1}^n v_j^2 = \PhiT(P).
+\end{equation}
+Applying Cauchy--Schwarz over the $\binom{n}{2} = \frac{n(n-1)}{2}$ unordered pairs $\{j<k\}$ gives
+\[
+  \frac{1}{4}\sum_{j<k}(v_j - v_k)^2\cot^2 u_{jk}
+  \ge \frac{1}{\binom{n}{2}}\left(\sum_{j<k}\frac{1}{2}(v_j - v_k)\cot u_{jk}\right)^{\!2}
+  = \frac{2}{n(n-1)}\bigl(\PhiT(P)\bigr)^2.
+\]
+Substituting both terms into~\eqref{eq:pythag-split} proves~\eqref{eq:nbe}. When $n=2$, there is only $\binom{2}{2}=1$ pair, so Cauchy--Schwarz is an exact identity for every $P\in\mathcal{P}_2(\T)$.
+
+For the moment-sharpened bound~\eqref{eq:nbe-moment}, apply Cauchy--Schwarz directly to~\eqref{eq:score-pair-sum} in the weighted form
+\[
+  \PhiT(P) = \sum_{j<k}\left(\frac{v_j - v_k}{2\sin u_{jk}}\right)\bigl(\cos u_{jk}\bigr)
+  \implies \bigl(\PhiT(P)\bigr)^2 \le \bigl\langle v,\,\LT(P) v\bigr\rangle \sum_{j<k}\cos^2 u_{jk}.
+\]
+Using $\cos^2\frac{\alpha_j-\alpha_k}{2} = \frac{1+\cos(\alpha_j-\alpha_k)}{2}$ and $\sum_{j,k=1}^n \cos(\alpha_j-\alpha_k) = \bigl|\sum_{j=1}^n e^{i\alpha_j}\bigr|^2 = n^2|m_1(P)|^2$, we obtain
+\[
+  \sum_{j<k}\cos^2 u_{jk} = \frac{1}{2}\sum_{j\neq k}\frac{1+\cos(\alpha_j-\alpha_k)}{2}
+  = \frac{1}{4}\bigl(n(n-1) + n^2|m_1(P)|^2 - n\bigr)
+  = \frac{n(n-2) + n^2|m_1(P)|^2}{4},
+\]
+which immediately yields~\eqref{eq:nbe-moment}.
+
+\textbf{(iv)} Let $c_0 := \frac{4}{n(n-1)}$ so $\ET(P_t) = e^{-c_0 \DT(P_t\|\mathrm{Haar})}$. Using~\eqref{eq:debruijn},
+\begin{align*}
+  \frac{d}{dt}\ET(P_t) &= c_0\,\ET(P_t)\,\PhiT(P_t), \\
+  \frac{d^2}{dt^2}\ET(P_t) &= c_0\,\ET(P_t)\Bigl(c_0\bigl(\PhiT(P_t)\bigr)^2 - 2\bigl\langle \vT(P_t),\,\LT(P_t)\vT(P_t)\bigr\rangle\Bigr).
+\end{align*}
+By~\eqref{eq:nbe}, $2\langle \vT,\LT\vT\rangle \ge \frac{n}{2}\PhiT + c_0(\PhiT)^2$, so the parenthesis is bounded above by $-\frac{n}{2}\PhiT(P_t)$, giving~\eqref{eq:costa} (since $c_0\cdot\frac{n}{2} = \frac{2}{n-1}$).
+
+\textbf{(v)} Fix $P \in \PNT$. If $\PhiT(P) = 0$, then $\Phi'(t) = -2\langle\vT,\LT\vT\rangle \le 0$ together with $\Phi(t) \ge 0$ and $\Phi(0)=0$ forces $\Phi(t) \equiv 0$, hence $\dot{\alpha}(t) = \vT(P_t) \equiv 0$ and $P_t = P$ for all $t \ge 0$; since $P_t \to \mathrm{Haar}$ by part~(i), $P$ is Haar and~\eqref{eq:log-lsi} holds with equality ($1=1$). Otherwise $\Phi(t) := \PhiT(P_t) > 0$ for all $t \ge 0$ (since if $\Phi(t_1)=0$ for some $t_1>0$ then $P_{t_1}$ is Haar, implying all intermediate coefficients $p_k e^{-\frac{t_1}{2}k(n-k)}=0$, hence $p_k=0$ and $P$ was already Haar).
+
+By~\eqref{eq:debruijn} and~\eqref{eq:nbe}, $\Phi(t)$ satisfies the exact Bernoulli differential inequality
+\[
+  \Phi'(t) = -2\bigl\langle \vT(P_t),\,\LT(P_t)\vT(P_t)\bigr\rangle
+  \le -\frac{n}{2}\Phi(t) - \frac{4}{n(n-1)}\Phi(t)^2.
+\]
+Setting $u(t) := \frac{1}{\Phi(t)} > 0$, we obtain the linear differential inequality
+\[
+  u'(t) = -\frac{\Phi'(t)}{\Phi(t)^2} \ge \frac{n}{2} u(t) + \frac{4}{n(n-1)}
+  \iff \frac{d}{dt}\left(e^{-\frac{n}{2}t}\!\left(u(t) + \frac{8}{n^2(n-1)}\right)\right) \ge 0.
+\]
+Integrating from $0$ to $t$ gives, for every $t \ge 0$,
+\[
+  u(t) + \frac{8}{n^2(n-1)} \ge e^{\frac{n}{2}t}\!\left(\frac{1}{\Phi(0)} + \frac{8}{n^2(n-1)}\right),
+\]
+or equivalently
+\[
+  \Phi(t) \le \frac{\Phi(0)\,e^{-\frac{n}{2}t}}{1 + \frac{8}{n^2(n-1)}\Phi(0)\bigl(1 - e^{-\frac{n}{2}t}\bigr)}.
+\]
+Integrating this exact rational derivative over $t \in [0,\infty)$ via~\eqref{eq:debruijn} and $\lim_{t\to\infty}\DT(P_t\|\mathrm{Haar}) = 0$ yields
+\begin{align*}
+  \DT(P\|\mathrm{Haar}) = \int_0^\infty \Phi(t)\,dt
+  &\le \int_0^\infty \frac{\Phi(0)\,e^{-\frac{n}{2}t}}{1 + \frac{8}{n^2(n-1)}\Phi(0)(1 - e^{-\frac{n}{2}t})}\,dt \\
+  &= \left.\frac{n(n-1)}{4}\log\!\left(1 + \frac{8}{n^2(n-1)}\Phi(0)\bigl(1 - e^{-\frac{n}{2}t}\bigr)\right)\right|_{t=0}^{t=\infty} \\
+  &= \frac{n(n-1)}{4}\log\!\left(1 + \frac{8}{n^2(n-1)}\PhiT(P)\right).
+\end{align*}
+Exponentiating both sides after multiplying by $\frac{4}{n(n-1)}$ gives~\eqref{eq:log-lsi}, and $\log(1+x)\le x$ yields~\eqref{eq:log-lsi-explicit}. At $n=2$, equality holds in~\eqref{eq:nbe} identically along $P_t$, so every step of the Bernoulli integration is an equality, proving $\mathcal{E}_2^{\T}(P)^{-1} = 1 + 2\Phi_2^{\T}(P)$ for all $P\in\mathcal{P}_2(\T)$ (which can also be verified directly: $\Phi_2^{\T} = \frac{1}{2}\cot^2\alpha$ and $\mathcal{E}_2^{\T} = \sin^2\alpha$, so $\csc^2\alpha = 1 + \cot^2\alpha = 1 + 2\Phi_2^{\T}$).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:free-lsi}]
+Let $\rho \in C^2(\T)$ satisfy $\rho(\theta) > 0$ everywhere on $\T$ with $\int_0^{2\pi}\rho(\varphi)\,d\varphi = 1$. Its cumulative distribution $F(\theta) := \int_0^\theta \rho(\varphi)\,d\varphi$ is a $C^3$ diffeomorphism $\R/(2\pi\Z) \to \R/\Z$, so its inverse $\psi := F^{-1} : \R/\Z \to \R/(2\pi\Z)$ is a $C^3$ diffeomorphism with $\psi'(u) = 1/\rho(\psi(u)) > 0$ bounded away from $0$ and $\infty$. For $n \ge 2$, set $u_j := j/n$ ($j=0,\dots,n-1$), $\alpha_j^{(n)} := \psi(u_j)$, and $P_n(z) := \prod_{j=0}^{n-1}(z - e^{i\alpha_j^{(n)}}) \in \PNT$. We cancel both singular kernels identically against the uniform Haar grid:
+
+\textbf{1. Relative entropy limit.} Define $G : (\R/\Z)^2 \to \R$ by
+\[
+  G(u,v) := \log\left|\frac{\sin\bigl(\frac{\psi(u)-\psi(v)}{2}\bigr)}{\sin(\pi(u-v))}\right| \;\;(u\neq v),
+  \qquad
+  G(u,u) := \log\frac{\psi'(u)}{2\pi}.
+\]
+Because $\psi \in C^3$ and $\psi' > 0$, Taylor expansion around $u=v$ shows that $G$ extends to a $C^2$ (hence continuous) function on the compact torus $(\R/\Z)^2$. Since $\sum_{j\neq k}\log|2\sin(\pi(u_j-u_k))| = 2\chiT(\mathrm{Haar}) = n\log n$ identically for every $n \ge 2$, we have
+\[
+  \frac{2}{n^2}\DT(P_n\|\mathrm{Haar})
+  = \frac{\log n}{n} - \frac{1}{n^2}\sum_{j\neq k}\Bigl(\log|2\sin(\pi(u_j-u_k))| + G(u_j,u_k)\Bigr)
+  = -\frac{1}{n^2}\sum_{j\neq k} G(u_j,u_k).
+\]
+Adding back the $n$ diagonal terms $\frac{1}{n^2}\sum_j G(u_j,u_j) = O(n^{-1})$ and taking the Riemann sum of the continuous function $G$ on $[0,1]^2$ yields
+\begin{align*}
+  \lim_{n\to\infty}\frac{4}{n(n-1)}\DT(P_n\|\mathrm{Haar})
+  &= -2\iint_{[0,1]^2} G(u,v)\,du\,dv \\
+  &= -2\iint_{[0,1]^2}\log\left|2\sin\frac{\psi(u)-\psi(v)}{2}\right|du\,dv
+  = -2\,\Sigma(\mu),
+\end{align*}
+using $\iint_{[0,1]^2}\log|2\sin(\pi(u-v))|\,du\,dv = 0$ and the change of variables $\theta = \psi(u)$, $\varphi = \psi(v)$.
+
+\textbf{2. Fisher information limit.} Define $H : (\R/\Z)^2 \to \R$ by
+\[
+  H(u,v) := \cot\!\left(\frac{\psi(u)-\psi(v)}{2}\right) - \frac{2\pi}{\psi'(u)}\cot\!\bigl(\pi(u-v)\bigr) \;\;(u\neq v),
+  \qquad
+  H(u,u) := \frac{\psi''(u)}{(\psi'(u))^2}.
+\]
+Setting $h = u - v$ and expanding $\frac{\psi(u)-\psi(v)}{2} = \frac{\psi'(u)}{2}h(1 - \frac{\psi''(u)}{2\psi'(u)}h + O(h^2))$ shows that the $\frac{2}{\psi'(u)h}$ poles cancel identically, so $H \in C^1((\R/\Z)^2)$ is globally Lipschitz on $(\R/\Z)^2$ with Lipschitz constant $M := \|\nabla H\|_\infty < \infty$. Because $\sum_{k\neq j}\cot(\pi(j-k)/n) = 0$ identically by odd symmetry on $\Z/n\Z$, we have
+\[
+  \frac{1}{n}\vT_j(P_n) = \frac{1}{2n}\sum_{k\neq j} H(u_j, u_k)
+  = \frac{1}{2n}\sum_{k=0}^{n-1} H(u_j, u_k) - \frac{1}{2n}H(u_j,u_j).
+\]
+Likewise, under $\varphi = \psi(v)$, the symmetric cutout $|\psi(u)-\varphi| > \delta$ maps to $v \notin (v_-, v_+)$ with $\frac{v_+ - u}{u - v_-} = 1 + O(\delta)$, so $\int_{|v-u| > \delta/\psi'(u)} \cot(\pi(u-v))\,dv \to 0$ and the residual asymmetric integral over the $O(\delta^2)$ interval contributes $O(\delta)\to 0$; hence $(H_{\T}\mu)(\psi(u)) = \int_0^1 H(u,v)\,dv$. Since $H$ is $M$-Lipschitz, $\bigl|\frac{1}{n}\sum_{k=0}^{n-1} H(u_j, u_k) - \int_0^1 H(u_j, v)\,dv\bigr| \le \frac{M}{2n}$ uniformly in $j$, whence
+\[
+  \sup_{0\le j < n}\left|\frac{1}{n}\vT_j(P_n) - \frac{1}{2}(H_{\T}\mu)(\psi(u_j))\right| \le \frac{M + \|H\|_\infty}{2n} = O(n^{-1}).
+\]
+Therefore $\frac{8}{n^2(n-1)}\PhiT(P_n) = \frac{8n}{n-1}\cdot\frac{1}{n}\sum_{j=0}^{n-1}(\frac{1}{n}\vT_j(P_n))^2 \to 2\int_0^1 ((H_{\T}\mu)(\psi(u)))^2\,du = 2\,\Phi_{\mathrm{H}}(\mu)$. Substituting both limits into~\eqref{eq:log-lsi-explicit} and dividing by $2$ proves~\eqref{eq:free-log-lsi}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_unitary_lsi_and_isoperimetric.png}
+  \caption{\textbf{(a)} Universal compact unitary isoperimetric and logarithmic LSI envelope $Y \le \ln(1+X)$ (Theorem~\ref{thm:heat-lsi}(v)) compared with the linear Bakry--\'Emery bound $Y \le X$, where $X = \frac{8}{n^2(n-1)}\PhiT(P)$ and $Y = \frac{4}{n(n-1)}\DT(P\|\mathrm{Haar})$. All $n=2$ ensembles lie identically on the exact boundary $Y = \ln(1+X)$. \textbf{(b)} Universal Unitary Costa concavity $\frac{d^2}{dt^2}\ET(P_t) \le 0$ (Theorem~\ref{thm:heat-lsi}(iv)) along $P_t = P\boxtimesT U_n^{(t)}$ for $n=3,4,6$.}
+  \label{fig:lsi-costa}
+\end{figure}
+
+%======================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:cs}}{1.3}: The Circular Calogero--Sutherland Hierarchy at Haar}
+\label{sec:cs}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:cs}]
+\textbf{(i)} At $\alpha_j = \frac{2\pi j}{n}$ ($j=0,\dots,n-1$), $\LT(\omega)$ is a real symmetric circulant matrix with first row $c_0 = \sum_{r=1}^{n-1}\frac{1}{4\sin^2(\pi r/n)}$ and $c_r = -\frac{1}{4\sin^2(\pi r/n)}$ ($1 \le r \le n-1$). Therefore $\LT(\omega)$ is diagonalized by the discrete Fourier basis $e_m = (\omega_j^m)_{j=0}^{n-1}$, with eigenvalues
+\[
+  \lambda_m = \sum_{r=1}^{n-1}\frac{1 - \cos(2\pi m r / n)}{4\sin^2(\pi r/n)}
+  = \frac{1}{2}\sum_{r=1}^{n-1}\frac{\sin^2(\pi m r/n)}{\sin^2(\pi r/n)} =: \frac{1}{2} S_2(m),
+  \qquad m = 0,1,\dots,n-1.
+\]
+To evaluate $S_2(m)$, note that $\frac{\sin(\pi m r/n)}{\sin(\pi r/n)} = e^{-i\pi(m-1)r/n}\sum_{s=0}^{m-1} e^{2\pi i s r/n}$ for $1 \le r \le n-1$, while at $r=0$ the sum equals $m$. By Parseval's identity on $\Z/n\Z$,
+\[
+  m^2 + S_2(m) = \sum_{r=0}^{n-1}\left|\sum_{s=0}^{m-1} e^{2\pi i s r/n}\right|^2 = n\cdot m
+  \implies S_2(m) = m(n - m).
+\]
+Hence $\lambda_m = \frac{m(n-m)}{2}$, with spectral gap $\lambda_1 = \lambda_{n-1} = \frac{n-1}{2}$ and trace $\Tr(\LT(\omega)) = \sum_{m=0}^{n-1}\frac{m(n-m)}{2} = \frac{n(n^2-1)}{12}$. Summing $S_2(m) = m(n-m)$ over $m=0,\dots,n-1$ and using $\sum_{m=0}^{n-1}\sin^2(\pi m r/n) = \frac{n}{2}$ ($1\le r\le n-1$) immediately yields the classical trigonometric sum
+\begin{equation}\label{eq:csc2-sum}
+  \sum_{r=1}^{n-1}\frac{1}{\sin^2(\pi r/n)} = \frac{2}{n}\sum_{m=0}^{n-1} m(n-m) = \frac{n^2-1}{3}.
+\end{equation}
+
+\textbf{(ii)} The matrix $L_4^{\T}(\omega)$ is also real symmetric circulant, hence simultaneously diagonalized by the DFT basis $e_m$, with eigenvalues
+\[
+  \mu_m^{(4)} = \sum_{r=1}^{n-1}\frac{1 - \cos(2\pi m r/n)}{16\sin^4(\pi r/n)}
+  = \frac{1}{8}\sum_{r=1}^{n-1}\frac{\sin^2(\pi m r/n)}{\sin^4(\pi r/n)} =: \frac{1}{8} S_4(m).
+\]
+Thus $12 L_4^{\T}(\omega) = 2\LT(\omega)(\LT(\omega)+I_n)$ holds as a matrix identity if and only if $12\mu_m^{(4)} = 2\lambda_m(\lambda_m+1)$, i.e., $S_4(m) = \frac{1}{3} m(n-m)(m(n-m)+2)$, for all $m=0,\dots,n-1$.
+
+Apply the trigonometric identity $\sin^2((m+1)x) - 2\sin^2(mx) + \sin^2((m-1)x) = 2\sin^2 x\,(1 - 2\sin^2(mx))$ at $x = \pi r/n$, divide by $\sin^4 x$, and sum over $r=1,\dots,n-1$:
+\[
+  S_4(m+1) - 2 S_4(m) + S_4(m-1) = 2\sum_{r=1}^{n-1}\frac{1}{\sin^2(\pi r/n)} - 4 S_2(m)
+  = \frac{2(n^2-1)}{3} - 4 m(n-m),
+\]
+using~\eqref{eq:csc2-sum} and $S_2(m) = m(n-m)$. Let $P(m) := \frac{1}{3}f(m)(f(m)+2)$ with $f(m):=m(n-m)$. Clearly $P(0)=0=S_4(0)$ and $P(1)=\frac{n^2-1}{3}=S_4(1)$ by~\eqref{eq:csc2-sum}. Moreover, using $f(m\pm 1) = f(m) \pm (n-2m) - 1$,
+\begin{align*}
+  P(m+1) - 2P(m) + P(m-1)
+  &= \frac{1}{3}\Bigl(2(n-2m)^2 + 2 - 4f(m) - 4\Bigr) \\
+  &= \frac{1}{3}\Bigl(2(n^2-1) - 12 m(n-m)\Bigr)
+  = \frac{2(n^2-1)}{3} - 4 m(n-m).
+\end{align*}
+Since $S_4$ and $P$ satisfy the same second-order recurrence with identical initial values at $m=0,1$, induction yields $S_4(m) = P(m)$ for all $m = 0,\dots,n-1$. Hence $12\mu_m^{(4)} = \frac{3}{2}S_4(m) = 2\lambda_m(\lambda_m+1)$, proving~\eqref{eq:12L4}. Summing over $m=0,\dots,n-1$ gives
+\begin{align*}
+  \Tr\bigl(12 L_4^{\T}(\omega)\bigr)
+  &= \sum_{m=0}^{n-1}\left(\frac{1}{2}m^2(n-m)^2 + m(n-m)\right) \\
+  &= \frac{n(n^2-1)(n^2+1)}{60} + \frac{n(n^2-1)}{6} = \frac{n(n^2-1)(n^2+11)}{60}.
+\end{align*}
+
+\textbf{(iii)} Let $H(z) = z^n - 1$ have roots $\omega_j = e^{2\pi i j/n}$, and perturb $\alpha_j(\varepsilon) = \frac{2\pi j}{n} + \varepsilon u_j$ with $P_\varepsilon(z) = \prod_{j=0}^{n-1}(z - \omega_j e^{i\varepsilon u_j})$. To first order in $\varepsilon$,
+\[
+  P_\varepsilon(z) = z^n - 1 - i\varepsilon \sum_{j=0}^{n-1} u_j \omega_j \frac{z^n - 1}{z - \omega_j} + O(\varepsilon^2)
+  = z^n - 1 - i\varepsilon \sum_{k=1}^{n} \left(\sum_{j=0}^{n-1} u_j \omega_j^k\right) z^{n-k} + O(\varepsilon^2),
+\]
+using $\frac{z^n - 1}{z - \omega_j} = \sum_{k=1}^n \omega_j^{k-1} z^{n-k}$. Convolving with $U_n^{(t)}$ multiplies the $z^{n-k}$ coefficient by $e^{-\frac{t}{2}k(n-k)}$ (and leaves $k=n$ unchanged since $e^0 = 1$):
+\[
+  (P_\varepsilon \boxtimesT U_n^{(t)})(z) = z^n - 1 - i\varepsilon \sum_{k=1}^n e^{-\frac{t}{2}k(n-k)}\left(\sum_{j=0}^{n-1} u_j \omega_j^k\right) z^{n-k} + O(\varepsilon^2).
+\]
+Writing the roots of $P_\varepsilon \boxtimesT U_n^{(t)}$ as $\omega_\ell e^{i\varepsilon w_\ell} + O(\varepsilon^2)$, substituting $z = \omega_\ell e^{i\varepsilon w_\ell} + O(\varepsilon^2)$ into $(P_\varepsilon \boxtimesT U_n^{(t)})(z) = 0$, and equating the $O(\varepsilon)$ coefficient to zero (using $H(\omega_\ell e^{i\varepsilon w_\ell}) = i\varepsilon\omega_\ell H'(\omega_\ell)w_\ell + O(\varepsilon^2) = i\varepsilon n w_\ell + O(\varepsilon^2)$), we obtain $i n w_\ell = i\sum_{k=1}^n e^{-\frac{t}{2}k(n-k)}\bigl(\sum_{j=0}^{n-1} u_j\omega_j^k\bigr)\omega_\ell^{-k}$, i.e.,
+\[
+  w_\ell = \frac{1}{n}\sum_{k=0}^{n-1} e^{-\frac{t}{2}k(n-k)}\sum_{j=0}^{n-1} \omega_{\ell}^{-k}\omega_j^k u_j
+  = \bigl(\exp(-t\LT(\omega)) u\bigr)_\ell,
+\]
+because the $k$-th DFT eigenvalue of $\exp(-t\LT(\omega))$ is $e^{-t\lambda_k} = e^{-\frac{t}{2}k(n-k)}$ (and $k=n$ coincides with $k=0$ modulo $n$). This proves~\eqref{eq:haar-semigroup}.
+\end{proof}
+
+\begin{remark}\label{rem:abcop}
+Equation~\eqref{eq:12L4} is the exact compact circular counterpart of the fourth-order Calogero--Moser--Sutherland equilibrium identities for Hermite and Laguerre zeros~\cite{ABCOP1979}, where the discrete Fourier spectrum $\lambda_m = \frac{m(n-m)}{2}$ plays the role of the integer Hermite spectrum $\{0,1,\dots,n-1\}$.
+\end{remark}
+
+%======================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:symmetry-breaking}}{1.4}: Sharp Haar Symmetry Breaking at \texorpdfstring{$n^*=3$}{n*=3}}
+\label{sec:symmetry-breaking}
+%======================================================================
+
+Theorem~\ref{thm:heat-lsi}(v) gives $\DT(P\|\mathrm{Haar}) \le \frac{2}{n}\PhiT(P)$, hence $c_n^{\T} \ge \frac{n}{2(n-1)}$ for all $n\ge 2$; Theorem~\ref{thm:cs}(i) gives $c_n^{\T} \le 1$ by taking the $\varepsilon\to 0$ limit in the $\lambda_1 = \frac{n-1}{2}$ eigenspace. We now prove the exact phase transition at $n^* = 3$.
+
+\subsection{Cases \texorpdfstring{$n = 2, 3, 4$}{n = 2, 3, 4}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:symmetry-breaking}\textup{(i)--(iii)}]
+\textbf{(i) Global Haar rigidity at $n=2$.} At $n=2$, $\frac{n}{2(n-1)} = 1$, so $1 \le c_2^{\T} \le 1$, i.e., $c_2^{\T} = 1$. Explicitly, for half-angle $\alpha\in(0,\pi/2)$, $\Phi_2^{\T} = \frac{1}{2}\cot^2\alpha$ and $D_2^{\T} = -\log\sin\alpha = \frac{1}{2}\log(1 + \cot^2\alpha)$, so $\frac{\Phi_2^{\T}}{D_2^{\T}} = \frac{\cot^2\alpha}{\log(1+\cot^2\alpha)} > 1$ for all $\alpha\in(0,\pi/2)$, converging to $1$ uniquely as $\alpha \to \pi/2$.
+
+\textbf{(ii) Exact cubic instability and rational witness at $n = 3$.} For any symmetric triple $\alpha = (-\delta, 0, \delta)$ with $\delta\in(0,\pi)$ and $u := \cot(\delta/2)$, we have $\cot\delta = \frac{u^2-1}{2u}$, whence $\vT_0 = 0$ and $\vT_{\pm} = \pm\frac{1}{2}(\cot(\delta/2) + \cot\delta) = \pm\frac{3u^2-1}{4u}$. Thus
+\[
+  \Phi_3^{\T}(-\delta,0,\delta) = \frac{(3u^2 - 1)^2}{8 u^2},
+  \qquad
+  D_3^{\T}(-\delta,0,\delta\|\mathrm{Haar}) = \frac{3}{2}\log 3 - \log\!\bigl(16\sin^3(\delta/2)\cos(\delta/2)\bigr).
+\]
+Along $\alpha_j(\varepsilon) = \frac{2\pi j}{3} + \varepsilon\sin\frac{2\pi j}{3}$, the roots are $(0, \frac{2\pi}{3}+\frac{\sqrt{3}}{2}\varepsilon, -\frac{2\pi}{3}-\frac{\sqrt{3}}{2}\varepsilon)$, which is the symmetric triple with $\delta = \frac{2\pi}{3} + \frac{\sqrt{3}}{2}\varepsilon$. Setting $x := \frac{\sqrt{3}}{2}\varepsilon$, we have $u = \cot(\frac{\pi}{3} + \frac{x}{2}) = \frac{1}{\sqrt{3}} - \frac{2}{3}x + \frac{1}{3\sqrt{3}}x^2 + O(x^3)$, yielding
+\[
+  \Phi_3^{\T} = \frac{3}{2}\varepsilon^2 + \frac{3}{4}\varepsilon^3 + O(\varepsilon^4),
+  \qquad
+  D_3^{\T} = \frac{3}{4}\varepsilon^2 + \frac{1}{8}\varepsilon^3 + O(\varepsilon^4),
+\]
+and therefore $\Phi_3^{\T} - 2 D_3^{\T} = \frac{1}{2}\varepsilon^3 + O(\varepsilon^4) < 0$ for all sufficiently small $\varepsilon < 0$.
+
+For an explicit elementary certificate, set $\delta = \frac{\pi}{2}$ (so $P_3(z) = (z+i)(z-1)(z-i) = z^3 - z^2 + z - 1$ and $u = 1$). Then $\Phi_3^{\T}(P_3) = \frac{(3-1)^2}{8} = \frac{1}{2}$, and the pairwise chord lengths are $|1-i|=\sqrt{2}$, $|1+i|=\sqrt{2}$, $|i-(-i)|=2$, so $\chi_3^{\T}(P_3) = \log 4$. Hence
+\[
+  D_3^{\T}(P_3\|\mathrm{Haar}) = \frac{3}{2}\log 3 - \log 4 = \frac{1}{2}\log\frac{27}{16} = \frac{1}{4}\log\frac{729}{256},
+  \qquad
+  2\,D_3^{\T}(P_3\|\mathrm{Haar}) = \frac{1}{2}\log\frac{729}{256}.
+\]
+Because $\frac{729}{256} = 2.84765625 > \frac{13701}{5040} = \sum_{k=0}^7 \frac{1}{k!} + \frac{1}{5040} > e$, we have $\log\frac{729}{256} > 1$ purely in $\Q$, whence
+\[
+  c_3^{\T} \le \frac{\Phi_3^{\T}(P_3)}{2\,D_3^{\T}(P_3\|\mathrm{Haar})} = \frac{1}{\log(729/256)} < 0.9556 < 1.
+\]
+Minimizing the quotient $\Phi_3^{\T}(-\delta,0,\delta) / \bigl(2 D_3^{\T}(-\delta,0,\delta)\bigr)$ over $\delta \in (0,\pi)$ in 50-digit arithmetic yields $c_3^* = 0.940046944829\dots$ at $\delta^* \approx 1.7554$ (supported numerically as the global minimum over $\mathcal{P}_3(\T)$ in Layer~3).
+
+\textbf{(iii) Exact quartic instability at $n = 4$.} Set $a := \frac{\varepsilon}{\sqrt{2}}$ and $b := c\varepsilon^2$, so that $\alpha_j(\varepsilon) = \frac{\pi j}{2} + \varepsilon\cos(\frac{\pi j}{2}-\frac{\pi}{4}) + c\varepsilon^2(-1)^j$ reads
+\[
+  \alpha(\varepsilon) = \left(a + b,\; \frac{\pi}{2} + a - b,\; \pi - a + b,\; \frac{3\pi}{2} - a - b\right).
+\]
+The six pairwise chord products simplify identically to $16\cos^2 a\,(1-\sin(2b))(\cos(2a)+\sin(2b))$, giving
+\begin{align*}
+  D_4^{\T}(\alpha(\varepsilon)\|\mathrm{Haar})
+  &= -\log\cos^2 a - \log\bigl(1-\sin(2b)\bigr) - \log\bigl(\cos(2a)+\sin(2b)\bigr) \\
+  &= \left(a^2 + \frac{1}{6}a^4\right) + \bigl(2b + 2b^2\bigr) + \left(2a^2 - 2b + \frac{4}{3}a^4 - 4a^2 b + 2b^2\right) + O(\varepsilon^6) \\
+  &= 3a^2 + \frac{3}{2}a^4 - 4a^2 b + 4b^2 + O(\varepsilon^6).
+\end{align*}
+For the score vector, reflection $\theta \mapsto \frac{3\pi}{2}-\theta$ swaps $0 \leftrightarrow 3$ and $1 \leftrightarrow 2$, giving $\vT_3 = -\vT_0$ and $\vT_2 = -\vT_1$. Using $\cot(\frac{\pi}{4}\mp x) = \sec(2x) \pm \tan(2x) = 1 \pm 2x + 2x^2 \pm \frac{8}{3}x^3 + O(x^4)$ and $\tan a = a + \frac{1}{3}a^3 + O(a^5)$, we compute
+\begin{align*}
+  \vT_0 &= \frac{1}{2}\left[-\cot\!\left(\frac{\pi}{4}-b\right) - \tan a + \cot\!\left(\frac{\pi}{4}+a+b\right)\right]
+  = -\frac{3}{2}a + (a^2 - 2b) + \left(2ab - \frac{3}{2}a^3\right) + O(\varepsilon^4), \\
+  \vT_1 &= \frac{1}{2}\left[\cot\!\left(\frac{\pi}{4}-b\right) - \cot\!\left(\frac{\pi}{4}-a+b\right) - \tan a\right]
+  = -\frac{3}{2}a - (a^2 - 2b) + \left(2ab - \frac{3}{2}a^3\right) + O(\varepsilon^4).
+\end{align*}
+In $\Phi_4^{\T} = 2\bigl((\vT_0)^2 + (\vT_1)^2\bigr)$, the opposite-sign $O(\varepsilon^2)$ cross-terms cancel identically, giving
+\[
+  \Phi_4^{\T} = 4\left(\frac{9}{4}a^2 + (a^2-2b)^2 - 3a\Bigl(2ab - \frac{3}{2}a^3\Bigr)\right) + O(\varepsilon^6)
+  = 9a^2 + 22a^4 - 40a^2 b + 16b^2 + O(\varepsilon^6).
+\]
+Subtracting $3 D_4^{\T}$ cancels $9a^2$ and leaves $\Phi_4^{\T} - 3D_4^{\T} = \frac{35}{2}a^4 - 28a^2 b + 4b^2 + O(\varepsilon^6)$. Substituting $a^2 = \frac{1}{2}\varepsilon^2$ and $b = c\varepsilon^2$ gives
+\[
+  \Phi_4^{\T} - 3 D_4^{\T} = \left(4c^2 - 14c + \frac{35}{8}\right)\varepsilon^4 + O(\varepsilon^6)
+  = \left(4\left(c - \frac{7}{4}\right)^{\!2} - \frac{63}{8}\right)\varepsilon^4 + O(\varepsilon^6).
+\]
+Setting $c = \frac{7}{4}$ yields $-\frac{63}{8}\varepsilon^4 + O(\varepsilon^6) < 0$, hence $c_4^{\T} < 1$.
+\end{proof}
+
+\subsection{Denominator-Free Proof of the Universal Rothaus Quartic Law for All \texorpdfstring{$n \ge 5$}{n >= 5}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:symmetry-breaking}\textup{(iv)}]
+Fix $n \ge 5$, set $\theta_j := \frac{2\pi j}{n}$ ($j = 0,\dots,n-1$), $u_{1,j} := \sin\theta_j$, $u_{2,j} := \sin(2\theta_j)$, and consider $\alpha_j(\varepsilon) = \theta_j + \varepsilon u_{1,j} + c\varepsilon^2 u_{2,j}$. Define $\phi_{jk} := \frac{\theta_j - \theta_k}{2}$ and $\psi_{jk} := \frac{\theta_j + \theta_k}{2}$. The half-angle increment is $\frac{\alpha_j(\varepsilon)-\alpha_k(\varepsilon)}{2} = \phi_{jk} + h_{jk}$, where $h_{jk} = \varepsilon\delta_{jk}^{(1)} + c\varepsilon^2\delta_{jk}^{(2)}$ and
+\[
+  \delta_{jk}^{(1)} = \frac{\sin\theta_j - \sin\theta_k}{2} = \sin\phi_{jk}\,r_{jk},
+  \qquad
+  \delta_{jk}^{(2)} = \frac{\sin(2\theta_j)-\sin(2\theta_k)}{2} = \sin\phi_{jk}\,s_{jk},
+\]
+with the \emph{smooth, denominator-free} trigonometric polynomials
+\begin{equation}\label{eq:rs-def}
+  r_{jk} := \cos\psi_{jk}, \qquad s_{jk} := 2\cos\phi_{jk}\cos(2\psi_{jk}).
+\end{equation}
+Crucially, because $h_{jk}/\sin\phi_{jk} = \varepsilon r_{jk} + c\varepsilon^2 s_{jk}$ cancels every singular factor $\sin\phi_{jk}$, the Taylor series
+\[
+  -\log\frac{\sin(\phi + h)}{\sin\phi} = -\cot\phi\cdot h + \frac{h^2}{2\sin^2\phi} - \frac{\cos\phi}{3\sin^3\phi}h^3 + \frac{1+2\cos^2\phi}{12\sin^4\phi}h^4 + O(h^5)
+\]
+becomes \emph{entirely free of denominators} upon substituting $h = \sin\phi(\varepsilon r + c\varepsilon^2 s)$.
+
+\textbf{Step 1 (Exact $O(\varepsilon^3)$ vanishing and $O(\varepsilon^4)$ expansion of $\DT(\alpha(\varepsilon)\|\mathrm{Haar})$).}
+Writing $\DT(\alpha(\varepsilon)\|\mathrm{Haar}) = D_2\varepsilon^2 + D_3\varepsilon^3 + D_4(c)\varepsilon^4 + O(\varepsilon^5)$, the quadratic term is $D_2 = \frac{1}{2}\langle u_1, \LT(\omega) u_1\rangle = \frac{1}{2}\cdot\frac{n-1}{2}\cdot\frac{n}{2} = \frac{n(n-1)}{8}$ (since $u_1$ lies in the $\lambda_1=\frac{n-1}{2}$ eigenspace with $\|u_1\|^2 = \frac{n}{2}$). The cubic term is
+\[
+  D_3 = \frac{1}{2}\sum_{j\neq k}\left(c\,r_{jk}s_{jk} - \frac{1}{3}\cos\phi_{jk}\,r_{jk}^3\right) = 0,
+\]
+because $r_{jk}s_{jk} = 2\cos\phi_{jk}\cos\psi_{jk}\cos(2\psi_{jk})$ and $\cos\phi_{jk} r_{jk}^3 = \cos\phi_{jk}\cos^3\psi_{jk}$ expand into linear combinations of $\cos(a\theta_j + b\theta_k)$ with $a+b \in \{\pm 1, \pm 3\}$ (always nonzero and of order $|a|,|b|\le 3 < 5$), so both the full double sum over $(\Z/n\Z)^2$ and the diagonal sum over $\Z/n\Z$ vanish identically for all $n\ge 5$. Collecting the $\varepsilon^4$ terms in $\frac{1}{2}\sum_{j\neq k}(-\log\frac{\sin(\phi_{jk}+h_{jk})}{\sin\phi_{jk}})$ gives $D_4(c) = A_D c^2 + B_D c + C_D$, where
+\[
+  A_D = \frac{1}{4}\sum_{j\neq k} s_{jk}^2, \qquad
+  B_D = -\frac{1}{2}\sum_{j\neq k}\cos\phi_{jk}\,r_{jk}^2 s_{jk}, \qquad
+  C_D = \frac{1}{24}\sum_{j\neq k}(1+2\cos^2\phi_{jk})\,r_{jk}^4.
+\]
+We evaluate all three sums using discrete Fourier orthogonality $\sum_{j=0}^{n-1} e^{im\theta_j} = 0$ for $1\le |m| \le 4$ (valid for all $n \ge 5$) by adding and subtracting the diagonal $j=k$ ($\phi_{jj}=0$, $\psi_{jj}=\theta_j$):
+\begin{itemize}[leftmargin=*,nosep]
+  \item For $A_D$: $s_{jk}^2 = 4\cos^2\frac{\theta_j-\theta_k}{2}\cos^2(\theta_j+\theta_k) = (1+\cos(\theta_j-\theta_k))(1+\cos(2\theta_j+2\theta_k))$ has constant Fourier mode $1$ and diagonal sum $\sum_{j=0}^{n-1} 4\cos^2(2\theta_j) = 2n$. Hence $A_D = \frac{1}{4}(n^2 - 2n) = \frac{n(n-2)}{4}$.
+  \item For $B_D$: $\cos\phi_{jk}\,r_{jk}^2 s_{jk} = 2\cos^2\phi_{jk}\cos^2\psi_{jk}\cos(2\psi_{jk}) = \frac{1}{2}(1+\cos(\theta_j-\theta_k))(1+\cos(\theta_j+\theta_k))\cos(\theta_j+\theta_k)$ has constant Fourier mode $\frac{1}{4}$ and diagonal sum $\sum_{j=0}^{n-1}(1+\cos(2\theta_j))\cos(2\theta_j) = \frac{n}{2}$. Hence $B_D = -\frac{1}{2}(\frac{n^2}{4} - \frac{n}{2}) = -\frac{n(n-2)}{8}$.
+  \item For $C_D$: $(1+2\cos^2\phi_{jk})r_{jk}^4 = (2+\cos(\theta_j-\theta_k))(\frac{3}{8}+\frac{1}{2}\cos(\theta_j+\theta_k)+\frac{1}{8}\cos(2\theta_j+2\theta_k))$ has constant Fourier mode $\frac{3}{4}$ and diagonal sum $\sum_{j=0}^{n-1} 3\cos^4\theta_j = \frac{9}{8}n$. Hence $C_D = \frac{1}{24}(\frac{3}{4}n^2 - \frac{9}{8}n) = \frac{n(2n-3)}{64}$.
+\end{itemize}
+
+\textbf{Step 2 (Exact $O(\varepsilon^4)$ expansion of $\PhiT(\alpha(\varepsilon))$).}
+Expand $\vT_j(\alpha(\varepsilon)) = \varepsilon v^{(1)}_j + \varepsilon^2 v^{(2)}_j + \varepsilon^3 v^{(3)}_j + O(\varepsilon^4)$ using $\cot(\phi+h) = \cot\phi - \frac{h}{\sin^2\phi} + \frac{\cos\phi}{\sin^3\phi}h^2 - \frac{1+2\cos^2\phi}{3\sin^4\phi}h^3 + O(h^4)$:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item $v^{(1)} = -\LT(\omega)u_1 = -\frac{n-1}{2}u_1$, so $\Phi_2 = \|v^{(1)}\|^2 = \frac{n(n-1)^2}{8} = (n-1)D_2$ (canceling the $O(\varepsilon^2)$ term of $\PhiT - (n-1)\DT$ identically).
+  \item For $v^{(2)}$, since $\LT(\omega)u_2 = \lambda_2 u_2 = (n-2)u_2$,
+  \[
+    v^{(2)}_j = -c(n-2)\sin(2\theta_j) + \frac{1}{2}\sum_{k\neq j}\cot\phi_{jk}\cos^2\psi_{jk}.
+  \]
+  Write $\cos^2\psi_{jk} = \frac{1}{2}(1 + \cos(\theta_j+\theta_k))$ and $\theta_j+\theta_k = 2\theta_j - 2\phi_{jk}$, so $\cos(\theta_j+\theta_k) = \cos(2\theta_j)\cos(2\phi_{jk}) + \sin(2\theta_j)\sin(2\phi_{jk})$. Both $\cot\phi_{jk}$ and $\cot\phi_{jk}\cos(2\phi_{jk})$ are odd in $\phi_{jk}$ and sum to $0$ over $k\neq j$, while $\cot\phi_{jk}\sin(2\phi_{jk}) = 2\cos^2\phi_{jk} = 1 + \cos(\theta_j-\theta_k)$ sums over $k\neq j$ to $(n-1) + (-1) = n-2$. Therefore
+  \[
+    v^{(2)}_j = -(n-2)\!\left(c - \frac{1}{4}\right)\sin(2\theta_j),
+    \qquad
+    \|v^{(2)}\|^2 = \frac{n(n-2)^2}{2}\!\left(c - \frac{1}{4}\right)^{\!2}.
+  \]
+  In particular, the cubic coefficient $\Phi_3 = 2\langle v^{(1)}, v^{(2)}\rangle = (n-1)(n-2)(c-\frac{1}{4})\langle \sin\theta, \sin(2\theta)\rangle = 0$ vanishes identically for all $n \ge 5$ (indeed $n\ge 4$), confirming together with $D_3=0$ that $Q_4(n;c) = \lim_{\varepsilon\to 0}\varepsilon^{-4}[\PhiT - (n-1)\DT]$ is well-defined.
+  \item For $2\langle v^{(1)}, v^{(3)}\rangle = -(n-1)\langle u_1, v^{(3)}\rangle$, the term $v^{(3)}_j = \frac{1}{2}\sum_{k\neq j} F_{jk}$ has antisymmetric kernel $F_{jk} = 2c\frac{\cos\phi_{jk}}{\sin^3\phi_{jk}}\delta_{jk}^{(1)}\delta_{jk}^{(2)} - \frac{1+2\cos^2\phi_{jk}}{3\sin^4\phi_{jk}}(\delta_{jk}^{(1)})^3$. Symmetrizing $\sum_j u_{1,j}\sum_{k\neq j}F_{jk} = \frac{1}{2}\sum_{j\neq k}(u_{1,j}-u_{1,k})F_{jk} = \sum_{j\neq k}\delta_{jk}^{(1)}F_{jk}$ cancels the final $\sin\phi_{jk}$ factor:
+  \[
+    \langle u_1, v^{(3)}\rangle = \frac{1}{2}\sum_{j\neq k}\left(2c\cos\phi_{jk}\,r_{jk}^2 s_{jk} - \frac{1+2\cos^2\phi_{jk}}{3}r_{jk}^4\right) = -2c\,B_D - 4\,C_D.
+  \]
+  Hence $2\langle v^{(1)}, v^{(3)}\rangle = (n-1)(2c\,B_D + 4\,C_D)$.
+\end{enumerate}
+
+\textbf{Step 3 (Combining $\Phi_4 - (n-1)D_4$).}
+Using $\Phi_4(c) = \|v^{(2)}\|^2 + 2\langle v^{(1)}, v^{(3)}\rangle$, we obtain
+\begin{align*}
+  Q_4(n;c) &= \Phi_4(c) - (n-1)D_4(c)
+  = \|v^{(2)}\|^2 - (n-1)A_D c^2 + (n-1)B_D c + 3(n-1)C_D \\
+  &= \left(\frac{n(n-2)^2}{2} - \frac{n(n-1)(n-2)}{4}\right)c^2
+     + \left(-\frac{n(n-2)^2}{4} - \frac{n(n-1)(n-2)}{8}\right)c \\
+  &\quad + \left(\frac{n(n-2)^2}{32} + \frac{3n(n-1)(2n-3)}{64}\right) \\
+  &= \frac{n(n-2)(n-3)}{4}c^2 - \frac{n(n-2)(3n-5)}{8}c + \frac{n(8n^2-23n+17)}{64},
+\end{align*}
+proving~\eqref{eq:Q4-poly}. Since $n \ge 5$, the leading coefficient $A(n) = \frac{n(n-2)(n-3)}{4}$ is strictly positive, so $Q_4(n;c)$ attains its unique minimum at $c^* = -\frac{B(n)}{2A(n)} = \frac{3n-5}{4(n-3)}$, with exact value
+\begin{align*}
+  Q_4^*(n) &= C(n) - \frac{B(n)^2}{4 A(n)}
+  = \frac{n\bigl[(n-3)(8n^2-23n+17) - (n-2)(3n-5)^2\bigr]}{64(n-3)} \\
+  &= -\frac{n(n-1)^2(n+1)}{64(n-3)} < 0,
+\end{align*}
+since $(n-3)(8n^2-23n+17) - (n-2)(9n^2-30n+25) = -n^3 + n^2 + n - 1 = -(n-1)^2(n+1)$. Therefore, for every $n \ge 5$ and sufficiently small $\varepsilon > 0$, $\PhiT(\alpha(\varepsilon)) < (n-1)\DT(\alpha(\varepsilon)\|\mathrm{Haar})$, proving $c_n^{\T} < 1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cont-symmetry-breaking}]
+Fix $c\in\R$ and let $|\varepsilon| < (2+8|c|)^{-1}$, so $T_\varepsilon'(\theta) = 1 + \varepsilon\cos\theta + 2c\varepsilon^2\cos(2\theta) > \frac{1}{2}$ everywhere on $\T$. Using the singularity-canceling representations of $G$ and $H$ from the proof of Corollary~\ref{cor:free-lsi} in angular coordinates $\theta,\varphi\in[0,2\pi]$ (with $\psi_\varepsilon(u) = T_\varepsilon(2\pi u)$), both integrands
+\[
+  G_\varepsilon(\theta,\varphi) := \log\left|\frac{\sin\bigl(\frac{T_\varepsilon(\theta)-T_\varepsilon(\varphi)}{2}\bigr)}{\sin\bigl(\frac{\theta-\varphi}{2}\bigr)}\right|,
+  \qquad
+  H_\varepsilon(\theta,\varphi) := \cot\!\left(\frac{T_\varepsilon(\theta)-T_\varepsilon(\varphi)}{2}\right) - \frac{1}{T_\varepsilon'(\theta)}\cot\!\left(\frac{\theta-\varphi}{2}\right)
+\]
+are jointly $C^\infty$ in $(\theta,\varphi,\varepsilon)$ near $\varepsilon=0$, and $-\Sigma(\mu_\varepsilon) = -\frac{1}{(2\pi)^2}\iint G_\varepsilon\,d\theta\,d\varphi$, $(H_{\T}\mu_\varepsilon)(T_\varepsilon(\theta)) = \frac{1}{2\pi}\int H_\varepsilon(\theta,\varphi)\,d\varphi$. Differentiating under the integral sign with $\phi = \frac{\theta-\varphi}{2}$, $\psi = \frac{\theta+\varphi}{2}$, $r = \cos\psi$, and $s = 2\cos\phi\cos(2\psi)$---identical to Steps~1--2 above, but without diagonal subtraction since the diagonal has measure zero---gives directly:
+\begin{align*}
+  -\Sigma(\mu_\varepsilon) &= \frac{1}{4}\varepsilon^2 + \left(\frac{1}{2}c^2 - \frac{1}{4}c + \frac{1}{16}\right)\varepsilon^4 + O(\varepsilon^6), \\
+  \Phi_{\mathrm{H}}(\mu_\varepsilon) &= \frac{1}{2}\varepsilon^2 + \left(2c^2 - 2c + \frac{5}{8}\right)\varepsilon^4 + O(\varepsilon^6)
+\end{align*}
+(all odd powers of $\varepsilon$ vanish by reflection $\theta\mapsto\theta+\pi$ combined with $\varepsilon\mapsto -\varepsilon$, since $T_{-\varepsilon}(\theta+\pi) = T_\varepsilon(\theta)+\pi$). Subtracting $2(-\Sigma(\mu_\varepsilon))$ cancels $\frac{1}{2}\varepsilon^2$ and yields
+\[
+  \Phi_{\mathrm{H}}(\mu_\varepsilon) - 2\bigl(-\Sigma(\mu_\varepsilon)\bigr)
+  = \left(c^2 - \frac{3}{2}c + \frac{1}{2}\right)\varepsilon^4 + O(\varepsilon^6)
+  = \left[\left(c - \frac{3}{4}\right)^{\!2} - \frac{1}{16}\right]\varepsilon^4 + O(\varepsilon^6),
+\]
+proving~\eqref{eq:cont-rothaus}. Evaluating at $c=\frac{3}{4}$ gives $\Phi_{\mathrm{H}}(\mu_\varepsilon) < 2(-\Sigma(\mu_\varepsilon))$ for sufficiently small $\varepsilon > 0$, whence $c_\infty^{\T} < 1$, while Corollary~\ref{cor:free-lsi} yields $c_\infty^{\T} \ge \frac{1}{2}$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_rothaus_symmetry_breaking.png}
+  \caption{\textbf{(a)} Sharp unitary LSI symmetry breaking along the rescaled heat kernel $U_n^{(\tau/n)}$ ($\tau = nt$): at $n=2$ the quotient stays strictly above $1$ ($c_2^*=1$), while for every $n \ge 3$ it plunges below the Haar spectral-gap wall $c=1$, descending to $\approx 0.910$ near $\tau \approx 2$ (matching Biane's free unitary Brownian motion $\mu_\tau$). \textbf{(b)} Exact normalized Rothaus quartic law $Q_4^*(n)/n^3 = -\frac{(n-1)^2(n+1)}{64 n^2(n-3)}$ (Theorem~\ref{thm:symmetry-breaking}(iv)) verified against direct numerical evaluation for $n=5,\dots,18$, approaching the large-$n$ asymptote $-1/64$.}
+  \label{fig:symmetry-breaking}
+\end{figure}
+
+%======================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:entropy-n2}}{1.5}, Conditional Results, and Conjectures}
+\label{sec:entropy-conj}
+%======================================================================
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:entropy-n2}}{1.5}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy-n2}]
+\textbf{(i) Strict unitary entropy monotonicity for all $n \ge 2$.}
+Fix $P,Q\in\PNT$ with $P$ non-Haar. For $t \ge 0$, set $P_t := P\boxtimesT U_n^{(t)}$ and $R_t := (P\boxtimesT Q)\boxtimesT U_n^{(t)} = P_t \boxtimesT Q$, and define
+\[
+  g(t) := \chiT(R_t) - \chiT(P_t).
+\]
+By Theorem~\ref{thm:heat-lsi}(ii), $g$ is smooth on $[0,\infty)$ with derivative
+\[
+  g'(t) = \PhiT(P_t \boxtimesT Q) - \PhiT(P_t).
+\]
+Since $P$ is non-Haar, $P_t$ is non-Haar for every $t \ge 0$ (its intermediate coefficients $p_k e^{-\frac{t}{2}k(n-k)}$ remain nonzero), so $\PhiT(P_t) > 0$. If $Q$ is Haar, then $R_t = P_t\boxtimesT Q$ is Haar and $g'(t) = 0 - \PhiT(P_t) < 0$ directly; if $Q$ is non-Haar, then Theorem~\ref{thm:transport}(iii) with $p=2$ yields $g'(t) < 0$ strictly for every $t \ge 0$. On the other hand, by Theorem~\ref{thm:heat-lsi}(i), both $P_t$ and $R_t$ converge to Haar polynomials as $t \to \infty$, so $\lim_{t\to\infty} g(t) = \frac{n}{2}\log n - \frac{n}{2}\log n = 0$. Therefore
+\[
+  \chiT(P\boxtimesT Q) - \chiT(P) = g(0) = -\int_0^\infty g'(t)\,dt > 0.
+\]
+If $P$ is Haar, then $P\boxtimesT Q$ is also Haar, giving equality $\chiT(P\boxtimesT Q) = \chiT(P) = \frac{n}{2}\log n$. Symmetry in $P$ and $Q$ yields~\eqref{eq:entropy-mono}.
+
+\textbf{(ii) Exact $n = 2$ identities.}
+For $P(z) = (z-e^{-i\alpha})(z-e^{i\alpha}) = z^2 - 2\cos\alpha\,z + 1$ and $Q(z) = z^2 - 2\cos\beta\,z + 1$ with $\alpha,\beta\in(0,\pi/2)$, Definition~\ref{def:conv} gives
+\[
+  R(z) = (P\boxtimes_2^{\T} Q)(z) = z^2 - 2\cos\alpha\cos\beta\,z + 1,
+\]
+so $\cos\gamma = \cos\alpha\cos\beta$ with $\gamma\in(0,\pi/2)$. Let $x := \sin^2\alpha\in(0,1)$ and $y := \sin^2\beta\in(0,1)$; then
+\[
+  \sin^2\gamma = 1 - (1-x)(1-y) = x + y - xy,
+  \qquad
+  \cos^2\gamma = (1-x)(1-y).
+\]
+Direct substitution yields:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Exact Unitary Stam~\eqref{eq:n2-stam}:} $\Phi_2^{\T}(P) = \frac{1}{2}\cot^2\alpha = \frac{1-x}{2x}$, so $\Phi_2^{\T}(P)^{-1} = \frac{2x}{1-x}$, $\Phi_2^{\T}(Q)^{-1} = \frac{2y}{1-y}$, and $\Phi_2^{\T}(R)^{-1} = \frac{2(x+y-xy)}{(1-x)(1-y)}$. Hence
+  \[
+    \frac{1}{\Phi_2^{\T}(P)} + \frac{1}{\Phi_2^{\T}(Q)} + \frac{1}{2\Phi_2^{\T}(P)\Phi_2^{\T}(Q)}
+    = \frac{2x(1-y) + 2y(1-x) + 2xy}{(1-x)(1-y)}
+    = \frac{2(x+y-xy)}{(1-x)(1-y)} = \frac{1}{\Phi_2^{\T}(R)}.
+  \]
+  \item \emph{Exact Compact Unitary EPI~\eqref{eq:n2-epi}:} Since $\chi_2^{\T}(P) = \log(2\sin\alpha)$ and $D_2^{\T}(P\|\mathrm{Haar}) = -\log\sin\alpha$, we have $\mathcal{E}_2^{\T}(P) = e^{-2D_2^{\T}(P)} = \sin^2\alpha = x$, $\mathcal{E}_2^{\T}(Q) = y$, and $\mathcal{E}_2^{\T}(R) = \sin^2\gamma = x+y-xy$, so $1 - \mathcal{E}_2^{\T}(R) = (1-x)(1-y) = (1-\mathcal{E}_2^{\T}(P))(1-\mathcal{E}_2^{\T}(Q))$.
+  \item \emph{Strict Gram Contraction~\eqref{eq:n2-gram}:} Differentiating $\cos\gamma = \cos\alpha\cos\beta$ gives $\frac{\partial\gamma}{\partial\alpha} = \frac{\sin\alpha\cos\beta}{\sin\gamma} =: k_P$ and $\frac{\partial\gamma}{\partial\beta} = \frac{\cos\alpha\sin\beta}{\sin\gamma} =: k_Q$. Since $\KT_P$ is symmetric doubly stochastic of size $2\times 2$, its eigenvalue on $\mathbf{1}^\perp = \mathrm{span}\{(1,-1)^\top\}$ is $k_P$, so
+  \[
+    k_P^2 + k_Q^2 = \frac{x(1-y) + (1-x)y}{x+y-xy} = \frac{x+y-2xy}{x+y-xy} = 1 - \frac{xy}{x+y-xy} = 1 - \frac{\sin^2\alpha\sin^2\beta}{\sin^2\gamma} < 1.
+  \]
+  \item \emph{Exact Inverse-Laplacian Excess~\eqref{eq:n2-invL}:} At $n=2$, $\LT(P) = \frac{1}{2\sin^2\alpha}\Pi_{\mathbf{1}^\perp} = \frac{1}{2x}\Pi_{\mathbf{1}^\perp}$, so $\LT(P)^+ = 2x\,\Pi_{\mathbf{1}^\perp}$ and $\LT(R)^+ = 2(x+y-xy)\,\Pi_{\mathbf{1}^\perp}$. Therefore on $\mathbf{1}^\perp$,
+  \begin{align*}
+    \LT(R)^+ - \KT_P \LT(P)^+ (\KT_P)^\top &- \KT_Q \LT(Q)^+ (\KT_Q)^\top \\
+    &= 2\left[(x+y-xy) - \frac{x^2(1-y) + y^2(1-x)}{x+y-xy}\right]\Pi_{\mathbf{1}^\perp} \\
+    &= \frac{2xy\bigl(1 + (1-x)(1-y)\bigr)}{x+y-xy}\,\Pi_{\mathbf{1}^\perp} \\
+    &= \frac{2\sin^2\alpha\sin^2\beta\,(1+\cos^2\gamma)}{\sin^2\gamma}\,\Pi_{\mathbf{1}^\perp}.
+  \end{align*}
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Tri-Geometry Algebraic Unification of~\eqref{eq:n2-invL}]
+\label{rem:tri-geo}
+Clearing denominators in~\eqref{eq:n2-invL} yields the single universal polynomial identity
+\begin{equation}\label{eq:tri-poly}
+  \bigl(D(x+y) - xy\bigr)^2 - D\bigl(x^2(D-y) + y^2(D-x)\bigr) = x y\bigl(D^2 + (D-x)(D-y)\bigr).
+\end{equation}
+This identity governs the $n=2$ inverse-Laplacian excess across all three finite free geometries simultaneously, with \emph{strict} positivity on $\mathbf{1}^\perp$ in every case:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Unitary circle $\T$:} $D=1$, $x=\sin^2\alpha\in(0,1)$, $y=\sin^2\beta\in(0,1)$, giving~\eqref{eq:n2-invL} with strictly positive excess $\frac{2xy(1+(1-x)(1-y))}{x+y-xy}\Pi_{\mathbf{1}^\perp}$.
+  \item \emph{Positive half-line $\R_+$:} $D=1$, $x=-\sinh^2\alpha < 0$, $y=-\sinh^2\beta < 0$ for $P(z)=(z-e^{-\alpha})(z-e^\alpha)$ and $Q(z)=(z-e^{-\beta})(z-e^\beta)$ ($\cosh\gamma=\cosh\alpha\cosh\beta$), where both $xy > 0$ and $(1-x)(1-y) > 0$, again yielding a strictly positive excess on $\mathbf{1}^\perp$.
+  \item \emph{Additive real line $\R$:} In the small-angle scaling $D=1$, $x=\varepsilon^2 a^2$, $y=\varepsilon^2 b^2$ as $\varepsilon\to 0$, both sides of~\eqref{eq:tri-poly} equal $2a^2 b^2 \varepsilon^4 + O(\varepsilon^6)$, and dividing by $\frac{1}{2}(x+y-xy) = \frac{1}{2}(a^2+b^2)\varepsilon^2 + O(\varepsilon^4)$ recovers the exact additive $n=2$ strict positivity
+  \begin{align*}
+    L_{\R}(R)^+ - K_P L_{\R}(P)^+ K_P^\top - K_Q L_{\R}(Q)^+ K_Q^\top
+    &= 2\left[(a^2+b^2) - \frac{a^4+b^4}{a^2+b^2}\right]\Pi_{\mathbf{1}^\perp} \\
+    &= \frac{4a^2 b^2}{a^2+b^2}\,\Pi_{\mathbf{1}^\perp} \succ 0 \quad \text{on }\mathbf{1}^\perp
+  \end{align*}
+  for $P(x)=x^2-a^2$, $Q(x)=x^2-b^2$, and $R = P\boxplus_2 Q = x^2-(a^2+b^2)$ (consistent with $\Psi_2(R)^{-1} = 4(a^2+b^2)^2 > 4a^4 + 4b^4 = \Psi_2(P)^{-1} + \Psi_2(Q)^{-1}$).
+\end{itemize}
+\end{remark}
+
+\subsection{Conditional Proofs of Conjectures~\texorpdfstring{\ref{conj:gram-stam-epi}}{1.6} and~\texorpdfstring{\ref{conj:tri-geometry}}{1.7} and Empirical Evidence}
+
+\begin{proposition}[Conditional Superadditivity Consequences]
+\label{prop:conditional}
+Fix $n \ge 2$ and $P,Q\in\PNT$ with $R = P\boxtimesT Q$ (interpreting $0^{-1} := +\infty$ when $R$ is Haar).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,nosep]
+  \item If Conjecture~\ref{conj:gram-stam-epi}\textup{(a)} holds for $(P,Q)$, then the Unitary Stam Inequality Conjecture~\ref{conj:gram-stam-epi}\textup{(b)} holds: $\PhiT(R)^{-1} \ge \PhiT(P)^{-1} + \PhiT(Q)^{-1}$.
+  \item If Conjecture~\ref{conj:tri-geometry} holds for $(P,Q)$ (in any of the three geometries $\T,\R,\R_+$), then the reciprocal Fisher dissipation $\Psi_n(P) := \langle v(P), L(P) v(P)\rangle$ satisfies $\Psi_n(R)^{-1} \ge \Psi_n(P)^{-1} + \Psi_n(Q)^{-1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $R$ is Haar then $\PhiT(R) = \Psi_n(R) = 0$, so both reciprocal inequalities hold trivially under $0^{-1} = +\infty$. Assume henceforth that $R$ (and hence $P,Q$) is non-Haar.
+
+\textbf{(i)} Since $\vT(R) = \KT_P \vT(P) = \KT_Q \vT(Q) \in \mathbf{1}^\perp$, for any $s \in \R$ we have $\vT(R) = s\KT_P \vT(P) + (1-s)\KT_Q \vT(Q)$. Let $u := \vT(R) \in \mathbf{1}^\perp\setminus\{0\}$. By Cauchy--Schwarz,
+\begin{align*}
+  \|u\|_2^2 &= s\bigl\langle (\KT_P)^\top u,\, \vT(P)\bigr\rangle + (1-s)\bigl\langle (\KT_Q)^\top u,\, \vT(Q)\bigr\rangle \\
+  &\le \left(s^2\|\vT(P)\|_2^2 + (1-s)^2\|\vT(Q)\|_2^2\right)^{\!1/2}
+       \left(\|(\KT_P)^\top u\|_2^2 + \|(\KT_Q)^\top u\|_2^2\right)^{\!1/2}.
+\end{align*}
+By Conjecture~\ref{conj:gram-stam-epi}(a), $\|(\KT_P)^\top u\|_2^2 + \|(\KT_Q)^\top u\|_2^2 = \langle u, (\KT_P(\KT_P)^\top + \KT_Q(\KT_Q)^\top)u\rangle \le \|u\|_2^2$. Squaring and dividing by $\|u\|_2^2 = \PhiT(R)$ gives $\PhiT(R) \le s^2\PhiT(P) + (1-s)^2\PhiT(Q)$ for all $s\in\R$. Minimizing at $s = \PhiT(Q)/(\PhiT(P)+\PhiT(Q))$ yields $\PhiT(R)^{-1} \ge \PhiT(P)^{-1} + \PhiT(Q)^{-1}$.
+
+\textbf{(ii)} Let $v_R = K_P v_P = K_Q v_Q \in \mathbf{1}^\perp$, and set $w := L(R) v_R \in \mathbf{1}^\perp$, so $\langle w, L(R)^+ w\rangle = \langle v_R, L(R) v_R\rangle = \Psi_n(R)$. For any $s \in \R$, write $v_R = s K_P v_P + (1-s) K_Q v_Q$, so
+\[
+  \Psi_n(R) = \langle w, v_R\rangle
+  = s\bigl\langle L(P)^{+/2} K_P^\top w,\, L(P)^{1/2} v_P\bigr\rangle
+  + (1-s)\bigl\langle L(Q)^{+/2} K_Q^\top w,\, L(Q)^{1/2} v_Q\bigr\rangle.
+\]
+Applying Cauchy--Schwarz gives
+\[
+  \Psi_n(R)^2 \le \bigl(s^2\Psi_n(P) + (1-s)^2\Psi_n(Q)\bigr)
+  \Bigl\langle w,\,\bigl(K_P L(P)^+ K_P^\top + K_Q L(Q)^+ K_Q^\top\bigr) w\Bigr\rangle.
+\]
+By~\eqref{eq:tri-invL}, the second factor is at most $\langle w, L(R)^+ w\rangle = \Psi_n(R)$. Dividing by $\Psi_n(R)$ and optimizing over $s\in\R$ gives $\Psi_n(R)^{-1} \ge \Psi_n(P)^{-1} + \Psi_n(Q)^{-1}$.
+\end{proof}
+
+Across over $1{,}500$ randomized and Nelder--Mead adversarial trials on $n = 2,\dots,6$ (including clustered, bimodal, and near-degenerate configurations; see Figure~\ref{fig:stam-epi} and tests \texttt{T09}--\texttt{T10}), Conjectures~\ref{conj:gram-stam-epi}(a)--(c) and~\ref{conj:tri-geometry} hold with zero violations, with the $n=2$ exact boundary sitting sharply on the frontier in all panels.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_unitary_stam_epi_and_gram.png}
+  \caption{\textbf{(a)} Adversarial test of Conjecture~\ref{conj:gram-stam-epi}(a)--(b) across $n=2,\dots,5$: every pair $(P,Q)$ lies inside the unit square $\lambda_{\max}\le 1$ (Gram contraction) and $\PhiT(R)(\PhiT(P)^{-1}+\PhiT(Q)^{-1})\le 1$ (Unitary Stam), with $n=2$ tracing the diagonal boundary. \textbf{(b)} Adversarial test of the Compact Unitary EPI (Conjecture~\ref{conj:gram-stam-epi}(c)): $1-\ET(P\boxtimesT Q) \le (1-\ET(P))(1-\ET(Q))$ with zero violations and exact equality at $n=2$.}
+  \label{fig:stam-epi}
+\end{figure}
+
+%======================================================================
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+%======================================================================
+
+Our results reveal that finite free information theory on the compact circle $\T$ exhibits a striking blend of \emph{stronger universal inequalities} (Theorem~\ref{thm:heat-lsi}(v), where positive compact curvature upgrades linear LSI to a logarithmic LSI exact at $n=2$) and \emph{sharper variational instability} (Theorem~\ref{thm:symmetry-breaking}, where Haar loses global LSI optimality immediately at $n^*=3$). Three concrete open problems stand out:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Proving Conjecture~\ref{conj:gram-stam-epi} (Unitary Gram Contraction, Stam, and Compact EPI) for $n\ge 3$.} Notice that the $n=2$ Gram contraction defect $\frac{\sin^2\alpha\sin^2\beta}{\sin^2\gamma} > 0$ vanishes in the small-angle ($\R$) scaling limit, suggesting that a finite Blaschke-product or random-unitary variance-decomposition proof (extending the orthogonal projection structure of $\mathbb{E}[AUBU^*]$) may yield an even cleaner proof on $\T$ than on $\R$.
+  \item \textbf{Proving Conjecture~\ref{conj:tri-geometry} (Universal Tri-Geometry Inverse-Laplacian Inequality).} The unified polynomial identity~\eqref{eq:tri-poly} shows that $K_P L(P)^+ K_P^\top + K_Q L(Q)^+ K_Q^\top \preceq L(R)^+$ bridges all three finite free geometries ($\T$, $\R$, $\R_+$) and immediately implies the second-order Stam inequality $\Psi_n(R)^{-1} \ge \Psi_n(P)^{-1} + \Psi_n(Q)^{-1}$.
+  \item \textbf{Exact value of $c_n^{\T}$ ($n\ge 4$) and the free unitary LSI constant $c_\infty^{\T}$.} Theorem~\ref{thm:symmetry-breaking} and Corollary~\ref{cor:cont-symmetry-breaking} prove rigorously that $\frac{n}{2(n-1)} \le c_n^{\T} < 1$ for all $n\ge 3$ and $\frac{1}{2} \le c_\infty^{\T} < 1$ on $S^1$, while $U_n^{(\tau/n)}$ gives $c_{20}^{\T} \le 0.9103$ near $\tau \approx 2.1$. Determining whether $c_\infty^{\T} := \inf_{\mu\neq\mathrm{Haar}}\frac{\Phi_{\mathrm{H}}(\mu)}{2(-\Sigma(\mu))}$ is attained along Biane's free unitary Brownian motion $\mu_\tau$~\cite{Biane1997} remains an inviting problem in free probability and logarithmic potential theory.
+\end{enumerate}
+
+%======================================================================
+\appendix
+\section{Three-Layer Machine Verification Summary}
+\label{app:verification}
+%======================================================================
+
+To guard against sign, factor, and algebraic errors, all core identities and inequalities of this paper were independently verified across three complementary layers in the accompanying open-source MIT repository:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Layer 1 (AST-pure zero-float exact-$\Q$ suite, \texttt{scripts/verify\_zero\_float.py}):} Enforces strict Python AST purity (zero floating-point literals, zero \texttt{/} or \texttt{**} operators, zero float/math/numpy imports) using the Weierstrass rational parametrization $e^{i\alpha} = \frac{(1-t^2)+2it}{1+t^2}$ ($t=\tan(\alpha/2)\in\Q$), under which $\cot\frac{\alpha_j-\alpha_k}{2} = \frac{1+t_j t_k}{t_j-t_k}\in\Q$ and $\csc^2\frac{\alpha_j-\alpha_k}{2} = \frac{(1+t_j^2)(1+t_k^2)}{(t_j-t_k)^2}\in\Q$. All 12 check groups (133 exact rational cases) pass (Table~\ref{tab:verification}).
+  \item \textbf{Layer 2 (Constructive \texttt{Init}-only Lean~4.36.0 formalization):} The modules \texttt{lean/\-UnitaryFiniteFreeInfo.lean} and \texttt{lean/\-AuditAxioms.lean} compile with strict warning-as-error flags (\texttt{-DwarningAsError=true}) and zero external dependencies (\texttt{Init} only), certifying \textbf{138 audited theorems} and zero forbidden axioms (\texttt{sorryAx}, \texttt{Classical.choice}, \texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}). \emph{Explicit scope:} Layer~2 formally proves the cleared-denominator algebraic and discrete integer/rational identities underlying Theorems~\ref{thm:transport}--\ref{thm:entropy-n2} (exact $n=2$ Unitary Stam, Compact EPI, Gram contraction, and tri-geometry inverse-Laplacian identities; exact Weierstrass cotangent cyclic identity and Calogero--Sutherland trace floor; discrete Cauchy--Schwarz and nonlinear Bakry--\'Emery splitting; exact $n=3$ rational witness $729/256 > 13701/5040$; exact $n=4$ quartic instability $\widetilde{Q}_4^*(4) = -\frac{63}{8}$; universal all-$n\ge 5$ Rothaus quartic factorization and strict negativity $Q_4^*(n)<0$; exact circular traces $\frac{n(n^2-1)}{12}$ and $\frac{n(n^2-1)(n^2+11)}{60}$ and the $12 L_4^{\T} = 2\LT(\LT+I_n)$ recurrence); transcendental analytic steps (Blaschke winding, Hurwitz limits, ODE integration, and singularity-canceling quantile limits) are proved analytically in Sections~\ref{sec:transport}--\ref{sec:entropy-conj} and stress-tested in Layer~3.
+  \item \textbf{Layer 3 (Adversarial numerical \& 50-digit \texttt{mpmath} suite, \texttt{tests/test\_adversarial.py}):} All 10/10 pytest suites pass, including exact verification of the Blaschke-product formula~\eqref{eq:blaschke-K} and Poisson-kernel bounds, heat-flow de Bruijn identities, DFT semigroup~\eqref{eq:haar-semigroup}, 50-digit \texttt{mpmath} evaluation of $c_3^* = 0.940046944829\dots$ and $U_{20}^{(2.1/20)}$, strict entropy monotonicity, and Conjectures~\ref{conj:gram-stam-epi}--\ref{conj:tri-geometry}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Check ID} & \textbf{Verified Mathematical Claim (Exact $\Q$ / $\Q(i)$)} & \textbf{Cases} & \textbf{Status} \\
+\midrule
+\texttt{C01} & Euler-operator intertwining $T_Q^{\boxtimes}((\Theta^2-n\Theta)P) = (\Theta^2-n\Theta)(P\boxtimesT Q)$ & 4 & PASS \\
+\texttt{C02} & Calogero--Sutherland floor $\Tr(\LT(P)) = \PhiT(P) + \frac{n(n^2-1)}{12}$ in Weierstrass $\Q$ & 5 & PASS \\
+\texttt{C03} & Exact Pythagorean splitting \& nonlinear Bakry--\'Emery inequality~\eqref{eq:nbe}--\eqref{eq:nbe-moment} & 5 & PASS \\
+\texttt{C04} & Exact $n=2$ Unitary Stam, Compact EPI, Gram contraction, \& inv-Laplacian~\eqref{eq:n2-stam}--\eqref{eq:n2-invL} & 20 & PASS \\
+\texttt{C05} & All-$n\ge 5$ Rothaus quartic identity $Q_4^*(n) = -\frac{n(n-1)^2(n+1)}{64(n-3)} < 0$ & 26 & PASS \\
+\texttt{C06} & $n=3$ rational witness $P_3(z)=z^3-z^2+z-1$ and $729/256 > 13701/5040 > e$ & 1 & PASS \\
+\texttt{C07} & $n=4$ exact quartic instability $\widetilde{Q}_4^*(4) = -63/8 < 0$ & 1 & PASS \\
+\texttt{C08} & Exact circular traces $\Tr(\LT(\omega))=\frac{n(n^2-1)}{12}$, $\Tr(12 L_4^{\T}(\omega))=\frac{n(n^2-1)(n^2+11)}{60}$ & 14 & PASS \\
+\texttt{C09} & Entrywise exact matrix identity $12 L_4^{\T}(\omega) = 2\LT(\omega)(\LT(\omega)+I_n)$ ($n=2,4$) & 2 & PASS \\
+\texttt{C10} & Weierstrass trigonometric cotangent cyclic identity $\sum_{\mathrm{cyc}}\cot_{jk}\cot_{jm} = -1$ & 4 & PASS \\
+\texttt{C11} & Bernoulli integration \& isoperimetric coefficients ($\frac{n}{2(n-1)} > \frac{1}{2}$, sharp at $n=2$) & 23 & PASS \\
+\texttt{C12} & Exact circular heat-kernel semigroup $U_n^{(s)}\boxtimesT U_n^{(t)} = U_n^{(s+t)}$ on $\Q[q][z]$ & 28 & PASS \\
+\midrule
+\textbf{Total} & \textbf{AST-pure zero-float certificate (SHA-256: \texttt{7abf48ed7263\dots 9a0a7d765})} & \textbf{133} & \textbf{12/12 PASS} \\
+\bottomrule
+\end{tabular}}
+\caption{Summary of Layer~1 AST-pure exact-$\Q$ verification (\texttt{scripts/verify\_zero\_float.py}).}
+\label{tab:verification}
+\end{table}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{ABCOP1979}
+S.~Ahmed, M.~Bruschi, F.~Calogero, M.~A.~Olshanetsky, and A.~M.~Perelomov,
+\emph{Properties of the zeros of the classical polynomials and of the Bessel functions},
+Nuovo Cimento B \textbf{49} (1979), 173--199.
+
+\bibitem{AP2018}
+O.~Arizmendi and D.~Perales,
+\emph{Cumulants for finite free convolution},
+J. Combin. Theory Ser. A \textbf{155} (2018), 244--266.
+
+\bibitem{Biane1997}
+P.~Biane,
+\emph{Free Brownian motion, free stochastic calculus and random matrices},
+Fields Inst. Commun. \textbf{12} (1997), 1--19.
+
+\bibitem{Eriksson2026}
+L.~Eriksson,
+\emph{Finite free information theory: Gauss--Pearson score transport, finite free Stam and entropy power inequalities, and singular-value extensions},
+AIRR Science Preprint \texttt{ARR-2026-13A2CEA6DA8C7R6J}, 2026.
+
+\bibitem{HPU2004}
+F.~Hiai, D.~Petz, and Y.~Ueda,
+\emph{Free transportation cost inequalities via random matrix approximation},
+Probab. Theory Related Fields \textbf{130} (2004), 199--221.
+
+\bibitem{Kabluchko2022}
+Z.~Kabluchko,
+\emph{Lee--Yang zeroes of the Curie--Weiss ferromagnet, unitary Hermite polynomials, and the backward heat flow},
+arXiv:2203.05533, 2022.
+
+\bibitem{LP2009}
+M.~Ledoux and I.~Popescu,
+\emph{Mass transportation proofs of free functional inequalities, and free Poincar\'e inequalities},
+J. Funct. Anal. \textbf{257} (2009), 1175--1221.
+
+\bibitem{Marcus2021}
+A.~W.~Marcus,
+\emph{Polynomial convolutions and (finite) free probability},
+Preprint, 2021.
+
+\bibitem{MSS2022}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Finite free convolutions of polynomials},
+Probab. Theory Related Fields \textbf{182} (2022), 807--848.
+
+\bibitem{RS2002}
+Q.~I.~Rahman and G.~Schmeisser,
+\emph{Analytic Theory of Polynomials},
+London Mathematical Society Monographs, New Series, Vol.~26, Oxford University Press, 2002.
+
+\bibitem{Voiculescu1998}
+D.~Voiculescu,
+\emph{The analogues of entropy and of Fisher's information measure in free probability theory, V: Noncommutative Hilbert transforms},
+Invent. Math. \textbf{132} (1998), 189--227.
+
+\end{thebibliography}
+
+\end{document}

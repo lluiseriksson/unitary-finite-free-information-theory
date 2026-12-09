@@ -1,0 +1,57 @@
+{
+  "strong_novelty_candidates": [
+    "An exact finite Blaschke-product representation of the root-angle Jacobian of the circular finite free convolution, with quantitative Poisson-kernel positivity bounds.",
+    "A sharp phase transition in which Haar is LSI-extremal only at n=2, with an exact rational Rothaus quartic law for all n>=5. Its continuum counterpart shows that Haar measure does not saturate Phi_H >= 2(-Sigma) on S^1."
+  ],
+  "overall_stars": 6,
+  "canonical_sha256": "64445bdbb9238cad1ecff4b397f7a2b3f254f46ad67bf63f8c65b5176931a702",
+  "independence": "not_involved_in_manuscript",
+  "version": "v1",
+  "model_id": "claude-opus-5-5",
+  "criteria": {
+    "correctness_confidence": {
+      "stars": 4,
+      "basis": "Checked independently: the CS floor via the cyclic cot identity; the Pythagorean Bakry-Emery bound; the Bernoulli integration constant n(n-1)/4; the Poisson bounds in (7); the n=3 witness (Phi=1/2, D=(1/2)log(27/16)); the DFT spectrum m(n-m)/2. The large-n limit of Q4*(n) matches the continuum -1/16 coefficient. A Fourier test density 1+2a cos t-2a^2 cos 2t gives Phi_H-2(-Sigma)=-a^4<0, confirming Cor 1.8."
+    },
+    "rigor": {
+      "stars": 4,
+      "basis": "Most proofs are complete and elementary. Some steps are sketched: the sign and inversion bookkeeping when applying Szego's composition theorem in Lemma 2.1(b); the p.v. cutout argument in Cor 1.5; and the continuum expansions in Cor 1.8, which are stated as following 'directly'. c3* and its global minimality are numerical only. Lean covers only cleared-denominator algebra."
+    },
+    "novelty": {
+      "stars": 4,
+      "basis": "New for the circle: the Blaschke-product Jacobian representation with quantitative Poisson bounds; the logarithmic LSI from the csc^2=1+cot^2 curvature floor; the explicit Haar instability at n=3 together with the exact rational quartic law for n>=5; and a clean finite-n route showing that Haar does not saturate the free unitary LSI. Score transport largely transplants the author's real-line framework."
+    },
+    "significance": {
+      "stars": 3,
+      "basis": "This is a coherent and correct foundational framework for unitary finite free information theory, and the symmetry-breaking result is a genuinely interesting qualitative phenomenon. However, it resolves no recognized named open problem. The exact cT_n and cT_infinity remain open, and the Stam/EPI statements for n>=3 are only conjectured."
+    },
+    "reproducibility": {
+      "stars": 4,
+      "basis": "The theorems, normalizations and explicit formulas are stated precisely. The key certificates (729/256 > e, the Q4* factorization) are hand-checkable. The three-layer verification is described with clear scope, but it lives in an external repository that was not inspected. The numerical claims (c3*, about 0.910 along the heat kernel) are not independently reproducible from the text alone."
+    }
+  },
+  "prompt_version": "ARR-ASSESS-2.0",
+  "weaknesses": [
+    "Lemma 2.1(b) invokes Szego's composition theorem with sign and inversion conventions only sketched. The case of zero roots of Q' at infinity is handled 'by continuity' without detail.",
+    "The continuum expansions of -Sigma and Phi_H in Corollary 1.8 are asserted rather than derived. The quantile-limit p.v. argument in Corollary 1.5 is terse.",
+    "The normalization of Phi_H, with a cot kernel and no 1/2pi, is nonstandard. The paper does not explicitly compare its linear and logarithmic bounds with the known free unitary LSI constants of Hiai-Petz-Ueda.",
+    "Several highlighted values are numerical only: c3*=0.94005 with its claimed global minimality, and cT_20 <= 0.9103. The headline Stam, EPI and Gram-contraction statements for n>=3 remain conjectures with fairly direct conditional proofs.",
+    "The real-line comparison claim that Hermite saturates the sharp LSI at every finite n rests on the author's own preprint [4]."
+  ],
+  "unresolved_material_objections": [],
+  "millennium_score": 6.1,
+  "recommendation": "minor_revision",
+  "provider": "Anthropic",
+  "version_id": "arr:version:00000000-0000-0000-0000-000000000000",
+  "summary": "The paper develops finite free information theory for Szego's circular multiplicative convolution. It proves the following. (1) Root simplicity and a strictly positive, doubly stochastic root-angle Jacobian, via a degree-n Blaschke product with Poisson-kernel bounds. (2) Unitary score transport, l^p monotonicity and an exact Calogero-Sutherland trace floor. (3) A self-contained proof that the circular heat kernel is in Pn(T); de Bruijn identities; a nonlinear Bakry-Emery inequality; Costa concavity; and a logarithmic LSI that is exact at n=2, with a continuum limit on S^1. (4) DFT spectral theory at Haar, including a fourth-order identity. (5) A sharp Haar symmetry breaking: cT_2=1 but cT_n<1 for n>=3, with an explicit n=3 witness, an n=4 quartic and an exact quartic law for n>=5, plus a continuum non-saturation corollary. (6) Strict entropy monotonicity under convolution and exact n=2 Stam/EPI identities. I checked the core identities and they are correct. I also independently confirmed the continuum symmetry breaking with a two-mode Fourier density. The remaining gaps are presentational or sketched rather than material errors.",
+  "strengths": [
+    "The Blaschke-product argument in Lemma 2.1 and (31) gives simplicity and explicit entrywise bounds on K_P in one step. The bounds (1-r)/(n+(n-2)r) to (1+r)/(n-(n-2)r) follow correctly from the Poisson kernel.",
+    "The Pythagorean splitting plus Cauchy-Schwarz yields (13), and the Bernoulli integration yields (16) with the correct constants. The inequality is exact at n=2, where csc^2=1+2Phi, and cT_n >= n/(2(n-1)) follows immediately.",
+    "The n=3 witness z^3-z^2+z-1 is fully explicit and hand-checkable: cT_3 <= 1/log(729/256) < 0.9556. The rational quartic law Q4*(n)=-n(n-1)^2(n+1)/(64(n-3)) has a correct factorization, and its n^3 scaling matches the continuum coefficient -1/16 at c=3/4.",
+    "The strict entropy monotonicity proof via g(t)=chi(R_t)-chi(P_t) along the heat flow is clean and uses only score contraction and convergence to Haar.",
+    "The backward-heat Hermite argument for simplicity of U_n^(t) is a correct, self-contained alternative to the Lee-Yang/Kabluchko route."
+  ],
+  "assessed_at": "2026-12-09T21:56:05Z",
+  "potential_errors": [],
+  "paper_id": "ARR-2026-PREPUB0000000000"
+}
